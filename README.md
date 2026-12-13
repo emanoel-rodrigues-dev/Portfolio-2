@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# Portfólio · Emanoel Rodrigues
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Meu portfólio de desenvolvedor full stack, no ar em **[emanoelrodrigues.dev](https://emanoelrodrigues.dev)**.
 
-Currently, two official plugins are available:
+[![Prévia do portfólio](public/og-image-v2.png)](https://emanoelrodrigues.dev)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## O que tem no site
 
-## React Compiler
+- **Sobre mim** e **jornada profissional**
+- **Cases selecionados:** DARM / Furukawa / Lightera, UpClinic, Jôjô Make, UpLicita, BookTrade e Minha Grana, com print de cada um
+- **Habilidades**, **recomendações** do LinkedIn e **disponibilidade**
+- Currículo resumido para baixar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 e TypeScript
+- Vite 8
+- SCSS Modules, com variáveis e mixins compartilhados
+- Deploy na Vercel a cada commit no `master`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Detalhes de implementação
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Animações de entrada com `IntersectionObserver` (`useRevealOnScroll`) e menu que marca a seção visível (`useActiveSection`)
+- Respeita `prefers-reduced-motion`: quem desativa animações no sistema vê o conteúdo sem movimento
+- Prints dos cases em WebP, com PNG como alternativa, carregados sob demanda (`loading="lazy"`)
+- SEO: Open Graph para a prévia no WhatsApp e no LinkedIn, dados estruturados (JSON-LD), `sitemap.xml` e `robots.txt`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Estrutura
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  components/   uma pasta por seção (Hero, About, Experience, Projects, Skills...)
+  hooks/        useRevealOnScroll e useActiveSection
+  styles/       variáveis, mixins e estilos globais
+  utils/        apoio às animações
+public/
+  cases/        prints dos projetos (WebP e PNG)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Rodar localmente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Precisa do Node 20.19 ou mais novo.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # gera a pasta dist
+npm run lint
 ```
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/emanoel-rodrigues) · [emanoelrodrigues.dev](https://emanoelrodrigues.dev)
