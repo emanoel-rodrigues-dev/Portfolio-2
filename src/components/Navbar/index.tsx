@@ -1,48 +1,90 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
 import styles from './Navbar.module.scss';
+import { useActiveSection } from '../../hooks/useActiveSection';
+
+const links = [
+  { id: 'hero', label: 'Home' },
+  { id: 'sobre', label: 'Sobre' },
+  { id: 'experiencia', label: 'Experiência' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'contato', label: 'Contato' },
+];
+
+const sectionIds = links.map((link) => link.id);
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const active = useActiveSection(sectionIds);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  // Fecha o menu ao clicar em um link
   const closeMenu = () => setIsOpen(false);
 
-  // Bloqueia o scroll quando o menu estiver aberto
+  // Bloqueia o scroll e fecha com Esc quando o menu estiver aberto
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!isOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
 
+  // Fundo sólido só depois de sair do topo
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setIsScrolled(window.scrollY > 24));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   return (
-    <nav className={styles.navbar}>
+    <nav className={`${styles.navbar} ${isScrolled || isOpen ? styles.scrolled : ''}`} aria-label="Principal">
       <div className={styles.container}>
-        <div className={styles.logo}>
+        <a className={styles.logo} href="#hero" onClick={closeMenu}>
           ER <span className={styles.logoSub}>Developments</span>
-        </div>
-        
-        {/* Hamburger Button */}
-        <button 
-          className={`${styles.menuButton} ${isOpen ? styles.open : ''}`} 
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
+        </a>
+
+        <button
+          type="button"
+          className={`${styles.menuButton} ${isOpen ? styles.open : ''}`}
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={isOpen}
+          aria-controls="nav-links"
         >
           <span className={styles.hamburgerLine}></span>
           <span className={styles.hamburgerLine}></span>
           <span className={styles.hamburgerLine}></span>
         </button>
 
-        {/* Links */}
-        <div className={`${styles.navLinks} ${isOpen ? styles.active : ''}`}>
-          <a href="#hero" onClick={closeMenu}>Home</a>
-          <a href="#sobre" onClick={closeMenu}>Sobre</a>
-          <a href="#experiencia" onClick={closeMenu}>Experiência</a>
-          <a href="#projetos" onClick={closeMenu}>Projetos</a>
-          <a href="#contato" onClick={closeMenu}>Contato</a>
+        <div
+          className={`${styles.scrim} ${isOpen ? styles.scrimVisible : ''}`}
+          onClick={closeMenu}
+          aria-hidden="true"
+        ></div>
+
+        <div id="nav-links" className={`${styles.navLinks} ${isOpen ? styles.active : ''}`}>
+          {links.map((link, index) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={closeMenu}
+              className={active === link.id ? styles.current : undefined}
+              aria-current={active === link.id ? 'location' : undefined}
+              style={{ '--i': index } as CSSProperties}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </nav>

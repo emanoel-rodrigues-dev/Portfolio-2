@@ -7,13 +7,16 @@ import { Skills } from './components/Skills';
 import { Recommendations } from './components/Recommendations';
 import { Availability } from './components/Availability';
 import { Footer } from './components/Footer';
+import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 
 function App() {
+  useRevealOnScroll();
+
   return (
     <>
       <Navbar />
       <Hero />
-      <main className="container">
+      <main className="container" id="conteudo">
         <About />
         <Experience />
         <Projects />

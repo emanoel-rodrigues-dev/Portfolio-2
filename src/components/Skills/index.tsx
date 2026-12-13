@@ -1,3 +1,5 @@
+import { SectionHeader } from '../SectionHeader';
+import { revealDelay } from '../../utils/revealDelay';
 import styles from './Skills.module.scss';
 
 const skills = [
@@ -47,40 +49,40 @@ const principles = [
 
 export function Skills() {
   return (
-    <section className={styles.skillsSection}>
+    <section className={styles.skillsSection} id="habilidades" aria-labelledby="habilidades-title">
       <div className={styles.skillsContainer}>
-        <h3 className={styles.sectionTitle}>Habilidades</h3>
+        <SectionHeader id="habilidades-title" title="Habilidades" />
         <div className={styles.skillsList}>
-          {skills.map(skillGroup => (
-            <div key={skillGroup.category} className={styles.skillGroup}>
-              <span className={styles.skillCategory}>{skillGroup.category}</span>
-              <div className={styles.skillTags}>
+          {skills.map((skillGroup, index) => (
+            <div key={skillGroup.category} className={styles.skillGroup} data-reveal style={revealDelay((index % 2) * 90)}>
+              <h3 className={styles.skillCategory}>{skillGroup.category}</h3>
+              <ul className={styles.skillTags}>
                 {skillGroup.items.map(item => (
-                  <span key={item} className={styles.skillTag}>{item}</span>
+                  <li key={item} className={styles.skillTag}>{item}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
       </div>
 
-      <div className={styles.principlesContainer}>
-        <h3 className={styles.sectionTitle}>Princípios de Engenharia</h3>
+      <aside className={styles.principlesContainer} aria-labelledby="principios-title" data-reveal="right">
+        <h2 id="principios-title" className={styles.principlesTitle}>Princípios de Engenharia</h2>
         <ul className={styles.principlesList}>
           {principles.map(principle => (
             <li key={principle.id} className={styles.principleItem}>
               <span className={styles.principleId}>{principle.id}</span>
               <div>
-                <span className={styles.principleTitle}>{principle.title}</span>
+                <h3 className={styles.principleTitle}>{principle.title}</h3>
                 <p className={styles.principleDesc}>{principle.description}</p>
               </div>
             </li>
           ))}
         </ul>
-        <div className={styles.stamp}>
+        <div className={styles.stamp} aria-hidden="true">
           <span>Quality<br/>Guaranteed<br/>Since 2024</span>
         </div>
-      </div>
+      </aside>
     </section>
   );
 }

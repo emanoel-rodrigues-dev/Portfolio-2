@@ -1,3 +1,5 @@
+@use 'variables';
+
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -11,11 +13,24 @@
 }
 
 @mixin text-shadow-gold {
-  text-shadow: 0 0 10px rgba(197, 160, 89, 0.3);
+  text-shadow: 0 0 24px rgba(197, 160, 89, 0.25);
 }
 
 @mixin respond-to($breakpoint) {
   @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Motion helpers
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin hover-fine {
+  @media (hover: hover) and (pointer: fine) {
     @content;
   }
 }
@@ -26,6 +41,101 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @mixin animate-fade-up {
-  animation: fade-in-up 0.8s ease-out forwards;
+  animation: fade-in-up 0.8s variables.$ease-out both;
+}
+
+// Buttons: one primary/secondary pair for the whole page
+@mixin btn-base {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid variables.$shelby-gold;
+  border-radius: variables.$radius-sm;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: variables.$shelby-gold;
+  transition:
+    color variables.$dur-base variables.$ease-standard,
+    border-color variables.$dur-base variables.$ease-standard,
+    transform variables.$dur-fast variables.$ease-standard;
+
+  // Gold fill that sweeps in from the left on hover/focus
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: variables.$shelby-gold;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 420ms variables.$ease-out;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: variables.$shelby-charcoal;
+
+    &::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transform: none;
+      opacity: 0;
+      transition: opacity variables.$dur-fast linear;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      opacity: 1;
+    }
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@mixin btn-solid {
+  color: variables.$shelby-charcoal;
+  background-color: variables.$shelby-gold;
+
+  &::before {
+    background-color: variables.$shelby-gold-light;
+  }
+}
+
+@mixin btn-quiet {
+  border-color: rgba(variables.$white, 0.22);
+  color: variables.$shelby-offwhite;
+
+  &::before {
+    background-color: variables.$shelby-offwhite;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: variables.$shelby-offwhite;
+  }
 }

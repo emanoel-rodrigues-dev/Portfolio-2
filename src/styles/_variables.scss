@@ -22,3 +22,21 @@ $max-w-7xl: 80rem;
 
 // Z-index
 $z-nav: 50;
+
+// Surfaces & lines (derived from the Shelby palette)
+$surface-raised: #181818;
+$line-subtle: rgba(255, 255, 255, 0.07);
+$line-gold: rgba(197, 160, 89, 0.28);
+$shelby-gold-light: #d9b978;
+
+// Shape
+$radius-sm: 2px;
+$radius-md: 6px;
+
+// Motion tokens
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);      // arrival / entering
+$ease-standard: cubic-bezier(0.2, 0, 0, 1);    // on-screen moves
+$ease-in: cubic-bezier(0.3, 0, 1, 1);          // leaving
+$dur-fast: 150ms;
+$dur-base: 300ms;
+$dur-slow: 700ms;

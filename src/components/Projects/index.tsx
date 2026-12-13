@@ -1,5 +1,6 @@
 import styles from './Projects.module.scss';
 import { ProjectCard } from './ProjectCard';
+import { SectionHeader } from '../SectionHeader';
 
 const projects = [
   {
@@ -85,18 +86,16 @@ const projects = [
 
 export function Projects() {
   return (
-    <section className={styles.projects} id="projetos">
-      <div className={styles.header}>
-        <div>
-          <h3 className={styles.sectionTitle}>Cases Selecionados</h3>
-          <p className={styles.subtitle}>Uma seleção de entregas com contexto, atuação e resultado.</p>
-        </div>
-        <div className={styles.headerLine}></div>
-      </div>
-      
+    <section className={styles.projects} id="projetos" aria-labelledby="projetos-title">
+      <SectionHeader
+        id="projetos-title"
+        title="Cases Selecionados"
+        description="Uma seleção de entregas com contexto, atuação e resultado."
+      />
+
       <div className={styles.grid}>
-        {projects.map(proj => (
-          <ProjectCard key={proj.id} project={proj} />
+        {projects.map((proj, index) => (
+          <ProjectCard key={proj.id} project={proj} revealIndex={index % 2} />
         ))}
       </div>
     </section>

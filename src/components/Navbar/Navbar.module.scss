@@ -6,69 +6,123 @@
   top: 0;
   width: 100%;
   z-index: variables.$z-nav;
-  background-color: rgba(variables.$shelby-charcoal, 0.9);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(variables.$shelby-gold, 0.2);
+  border-bottom: 1px solid transparent;
+  transition: border-color variables.$dur-base variables.$ease-standard;
+
+  @include mixins.motion-ok {
+    animation: nav-in 600ms variables.$ease-out 200ms backwards; // sem fill final: transform no <nav> prenderia o menu fixo
+  }
+}
+
+// Vidro num pseudo-elemento: backdrop-filter no próprio <nav> viraria o
+// containing block do menu/scrim fixos no mobile.
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(variables.$shelby-charcoal, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  opacity: 0;
+  transition: opacity variables.$dur-base variables.$ease-standard;
+}
+
+.scrolled {
+  border-bottom-color: variables.$line-gold;
+
+  &::before {
+    opacity: 1;
+  }
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
 }
 
 .container {
   max-width: variables.$max-w-7xl;
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
   @include mixins.flex-between;
+
+  @include mixins.respond-to(variables.$md) {
+    padding: 1rem 2rem;
+  }
 }
 
 .logo {
+  position: relative;
+  z-index: 11;
   font-size: 1.25rem;
   font-family: variables.$font-serif;
-  letter-spacing: 0;
   color: variables.$shelby-gold;
   text-transform: uppercase;
+  line-height: 1.1;
+  transition: opacity variables.$dur-fast variables.$ease-standard;
+
+  @include mixins.hover-fine {
+    &:hover { opacity: 0.8; }
+  }
 }
 
 .logoSub {
   display: block;
-  font-size: 10px;
-  margin-top: -0.25rem;
-  letter-spacing: 0;
+  font-family: variables.$font-sans;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  color: variables.$shelby-gray;
 }
 
 .menuButton {
+  position: relative;
+  z-index: 11;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 18px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 10;
-  
+  justify-content: center;
+  gap: 6px;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  padding: 0 0.6rem;
+
   @include mixins.respond-to(variables.$md) {
     display: none;
   }
-  
+
   .hamburgerLine {
     width: 100%;
     height: 2px;
     background-color: variables.$shelby-gold;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      transform variables.$dur-base variables.$ease-standard,
+      opacity variables.$dur-fast variables.$ease-standard;
     transform-origin: center;
   }
-  
-  &.open .hamburgerLine:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+
+  &.open .hamburgerLine:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  &.open .hamburgerLine:nth-child(2) { opacity: 0; }
+  &.open .hamburgerLine:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity variables.$dur-base variables.$ease-standard;
+
+  @include mixins.respond-to(variables.$md) {
+    display: none;
   }
-  
-  &.open .hamburgerLine:nth-child(2) {
-    opacity: 0;
-  }
-  
-  &.open .hamburgerLine:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-  }
+}
+
+.scrimVisible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .navLinks {
@@ -77,47 +131,127 @@
   right: 0;
   width: min(20rem, 84vw);
   height: 100dvh;
-  background-color: rgba(variables.$shelby-charcoal, 0.94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-left: 1px solid rgba(variables.$shelby-gold, 0.2);
-  box-shadow: -1.5rem 0 4rem rgba(0, 0, 0, 0.45);
+  background-color: variables.$surface-raised;
+  border-left: 1px solid variables.$line-gold;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 0.25rem;
+  padding: 2rem 2.5rem;
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: 1.25rem;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  font-weight: 600;
+  visibility: hidden;
+  transition:
+    transform 260ms variables.$ease-in,
+    visibility 0s linear 260ms;
   z-index: 9;
 
   &.active {
     transform: translateX(0);
-  }
-  @include mixins.respond-to(variables.$md) {
-    position: static;
-    flex-direction: row;
-    width: auto;
-    height: auto;
-    background-color: transparent;
-    border-left: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    gap: 2rem;
-    font-size: 0.75rem;
-    transform: none;
-    z-index: auto;
+    visibility: visible;
+    transition:
+      transform 420ms variables.$ease-out,
+      visibility 0s;
   }
 
   a {
+    position: relative;
+    padding: 0.6rem 0;
     color: variables.$shelby-offwhite;
-    transition: color 0.3s;
-    &:hover {
+    font-family: variables.$font-serif;
+    font-size: 1.75rem;
+    transition: color variables.$dur-fast variables.$ease-standard;
+
+    &:hover,
+    &.current {
       color: variables.$shelby-gold;
+    }
+  }
+
+  // Links entram em cascata quando o painel abre
+  @include mixins.motion-ok {
+    a {
+      opacity: 0;
+      transform: translateX(24px);
+      transition:
+        color variables.$dur-fast variables.$ease-standard,
+        opacity 200ms variables.$ease-standard,
+        transform 200ms variables.$ease-standard;
+    }
+
+    &.active a {
+      opacity: 1;
+      transform: none;
+      transition:
+        color variables.$dur-fast variables.$ease-standard,
+        opacity 400ms variables.$ease-out calc(120ms + var(--i) * 50ms),
+        transform 400ms variables.$ease-out calc(120ms + var(--i) * 50ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    opacity: 0;
+    transition: opacity variables.$dur-fast linear, visibility 0s linear variables.$dur-fast;
+
+    &.active {
+      opacity: 1;
+      transform: none;
+      transition: opacity variables.$dur-fast linear, visibility 0s;
+    }
+  }
+
+  @include mixins.respond-to(variables.$md) {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    gap: 2rem;
+    background-color: transparent;
+    border-left: 0;
+    transform: none;
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+    z-index: auto;
+
+    a,
+    &.active a {
+      opacity: 1;
+      transform: none;
+      padding: 0.35rem 0;
+      font-family: variables.$font-sans;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color variables.$dur-fast variables.$ease-standard;
+
+      // Sublinhado dourado que marca a seção atual
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: variables.$shelby-gold;
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform variables.$dur-base variables.$ease-out;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &:hover::after,
+      &.current::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
     }
   }
 }

@@ -1,7 +1,6 @@
 @use "sass:meta";
 @use "variables";
 
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600&display=swap");
 @include meta.load-css("mixins");
 
 * {
@@ -11,21 +10,49 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5.5rem; // Compensa a altura do Navbar fixo
+  color-scheme: dark;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background-color: variables.$shelby-charcoal;
   color: variables.$shelby-offwhite;
   font-family: variables.$font-sans;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+// Reveals laterais não podem gerar rolagem horizontal
+main {
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 ::selection {
   background-color: variables.$shelby-gold;
   color: variables.$shelby-charcoal;
+}
+
+:focus-visible {
+  outline: 2px solid variables.$shelby-gold;
+  outline-offset: 3px;
 }
 
 a {
@@ -38,12 +65,17 @@ button {
   border: none;
   cursor: pointer;
   font-family: inherit;
+  color: inherit;
 }
 
 .container {
   max-width: variables.$max-w-7xl;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
+
+  @media (min-width: variables.$md) {
+    padding: 0 2rem;
+  }
 }
 
 .text-gold { color: variables.$shelby-gold; }
@@ -53,3 +85,26 @@ button {
 .font-sans { font-family: variables.$font-sans; }
 .bg-slate { background-color: variables.$shelby-slate; }
 .bg-charcoal { background-color: variables.$shelby-charcoal; }
+
+// Scroll reveal: content is visible by default. It is hidden only when JS
+// is running (html.js) and the user has not asked for reduced motion; the
+// observer in useRevealOnScroll adds .is-visible.
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity variables.$dur-slow variables.$ease-out,
+      transform variables.$dur-slow variables.$ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal='left'] { transform: translate3d(-36px, 0, 0); }
+  .js [data-reveal='right'] { transform: translate3d(36px, 0, 0); }
+  .js [data-reveal='scale'] { transform: scale(0.96); }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

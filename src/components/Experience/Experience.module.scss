@@ -2,52 +2,77 @@
 @use '../../styles/mixins';
 
 .experience {
-  margin-bottom: 8rem;
+  padding-block: clamp(5rem, 10vw, 8rem);
 }
 
-.sectionTitle {
-  color: variables.$shelby-gold;
-  font-family: variables.$font-serif;
-  font-size: 1.875rem;
-  margin-bottom: 4rem;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-style: italic;
-}
+$line-x-mobile: 1.25rem;
 
 .timeline {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  &::before {
+  gap: 2.5rem;
+  list-style: none;
+  view-timeline-name: --journey;
+
+  @include mixins.respond-to(variables.$md) {
+    gap: 3.5rem;
+  }
+
+  // Trilho apagado
+  &::before,
+  &::after {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 1.25rem;
-    transform: translateX(-1px);
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(variables.$shelby-gold, 0.3), transparent);
-    
+    left: $line-x-mobile;
+    width: 1px;
+    transform: translateX(-50%);
+
     @include mixins.respond-to(variables.$md) {
       left: 50%;
-      transform: translateX(-50%);
     }
   }
+
+  &::before {
+    background: linear-gradient(to bottom, transparent, rgba(variables.$white, 0.1) 8%, rgba(variables.$white, 0.1) 92%, transparent);
+  }
+
+  // Trilho dourado: estático por padrão; preenche com a rolagem onde houver suporte
+  &::after {
+    background: linear-gradient(to bottom, transparent, variables.$shelby-gold 6%, variables.$shelby-gold 94%, transparent);
+    opacity: 0.55;
+    transform-origin: top center;
+  }
+
+  @supports (animation-timeline: view()) {
+    @include mixins.motion-ok {
+      &::after {
+        animation: journey-fill linear both;
+        animation-timeline: --journey;
+        animation-range: cover 10% cover 75%;
+      }
+    }
+  }
+}
+
+@keyframes journey-fill {
+  from { transform: translateX(-50%) scaleY(0); }
+  to { transform: translateX(-50%) scaleY(1); }
 }
 
 .timelineItem {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   width: 100%;
-  
+
   @include mixins.respond-to(variables.$md) {
+    align-items: center;
     justify-content: flex-start;
-    
+
     &:nth-child(odd) {
       justify-content: flex-end;
     }
@@ -55,50 +80,70 @@
 }
 
 .iconMarker {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  margin-top: 1.25rem;
   border-radius: 50%;
   border: 1px solid variables.$shelby-gold;
   background-color: variables.$shelby-charcoal;
   color: variables.$shelby-gold;
   flex-shrink: 0;
-  z-index: 10;
-  
+  z-index: 2;
+  box-shadow: 0 0 0 6px variables.$shelby-charcoal;
+  transition:
+    background-color variables.$dur-base variables.$ease-standard,
+    color variables.$dur-base variables.$ease-standard;
+
   @include mixins.respond-to(variables.$md) {
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);
+    margin-top: 0;
+    margin-left: -1.25rem;
+  }
+}
+
+// Marcador acende quando o card ao lado recebe hover
+@include mixins.hover-fine {
+  .timelineItem:hover .iconMarker {
+    background-color: variables.$shelby-gold;
+    color: variables.$shelby-charcoal;
   }
 }
 
 .svgIcon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .contentCard {
-  width: calc(100% - 4rem);
+  position: relative;
+  width: calc(100% - 3.75rem);
   padding: 1.5rem;
-  background-color: variables.$shelby-slate;
-  border: 1px solid rgba(variables.$white, 0.05);
-  transition: all 0.5s;
+  background-color: variables.$surface-raised;
+  border: 1px solid variables.$line-subtle;
+  border-radius: variables.$radius-md;
   overflow-wrap: anywhere;
-  
+  transition: border-color variables.$dur-base variables.$ease-standard;
+
   @include mixins.respond-to(variables.$md) {
     width: calc(50% - 3rem);
+    padding: 1.75rem;
   }
-  
-  &:hover {
-    border-color: rgba(variables.$shelby-gold, 0.4);
+
+  @include mixins.hover-fine {
+    &:hover {
+      border-color: variables.$line-gold;
+    }
   }
 }
 
 .cardHeader {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
@@ -109,28 +154,50 @@
   color: variables.$shelby-gold;
   font-family: variables.$font-serif;
   font-size: 1.25rem;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .period {
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid variables.$line-subtle;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: variables.$shelby-gray;
   text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .role {
   color: variables.$shelby-offwhite;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
 .highlightsList {
-  font-size: 0.875rem;
-  color: variables.$shelby-gray;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  list-style-type: disc;
-  list-style-position: inside;
+  gap: 0.6rem;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: variables.$shelby-gray;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 0.4rem;
+      height: 1px;
+      background-color: variables.$shelby-gold;
+    }
+  }
 }

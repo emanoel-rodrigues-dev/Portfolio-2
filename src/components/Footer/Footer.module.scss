@@ -2,101 +2,130 @@
 @use '../../styles/mixins';
 
 .footer {
-  background-color: variables.$shelby-slate;
-  padding: 5rem 0;
-  border-top: 1px solid rgba(variables.$shelby-gold, 0.2);
-}
-
-.container {
-  max-width: variables.$max-w-7xl;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+  position: relative;
+  padding: clamp(5rem, 10vw, 8rem) 0 2.5rem;
+  border-top: 1px solid variables.$line-gold;
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgba(variables.$shelby-gold, 0.08), transparent 70%),
+    #0e0e0e;
   text-align: center;
 }
 
+.container {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
 .title {
+  margin-bottom: 1.25rem;
   color: variables.$shelby-gold;
   font-family: variables.$font-serif;
-  font-size: 2.25rem;
-  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  font-weight: 500;
   font-style: italic;
+  line-height: 1.05;
 }
 
 .quote {
+  max-width: 34rem;
+  margin: 0 auto 3.5rem;
   color: variables.$shelby-gray;
-  margin-bottom: 3rem;
-  max-width: 28rem;
-  margin-left: auto;
-  margin-right: auto;
+  font-family: variables.$font-serif;
+  font-size: 1rem;
   font-style: italic;
+  line-height: 1.6;
 }
 
 .contactInfo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: 3rem;
-  margin-bottom: 4rem;
-  
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 3rem;
+
   @include mixins.respond-to(variables.$md) {
-    flex-direction: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
 .contactGroup {
-  display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
 }
 
 .contactLabel {
-  display: block;
-  font-size: 10px;
+  color: variables.$shelby-gray;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: variables.$shelby-gold;
-  margin-bottom: 0.25rem;
 }
 
+// Link grande com sublinhado que se desenha no hover
 .contactLink {
-  display: inline-block;
-  max-width: 100%;
-  font-size: clamp(1rem, 5.4vw, 1.5rem);
+  position: relative;
+  padding-block: 0.25rem;
+  color: variables.$shelby-offwhite;
   font-family: variables.$font-serif;
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
   overflow-wrap: anywhere;
-  transition: color 0.3s;
-  
-  &:hover {
+  transition: color variables.$dur-fast variables.$ease-standard;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: variables.$shelby-gold;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 450ms variables.$ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      opacity: 0;
+      transition: opacity variables.$dur-fast linear;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
     color: variables.$shelby-gold;
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
   }
 }
 
 .socialLinks {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
+  gap: 0.75rem;
+  margin-bottom: 4rem;
 }
 
 .socialLink {
-  color: variables.$shelby-gray;
-  transition: all 0.3s;
-  display: inline-block;
-  
-  &:hover {
-    color: variables.$shelby-gold;
-    transform: translateY(-0.25rem);
-  }
+  @include mixins.btn-base;
+  @include mixins.btn-quiet;
+  min-width: 8rem;
 }
 
 .copyright {
-  padding-top: 3rem;
-  border-top: 1px solid rgba(variables.$white, 0.05);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.4em;
-  color: rgba(variables.$shelby-gray, 0.5);
+  padding-top: 2rem;
+  border-top: 1px solid variables.$line-subtle;
+  color: rgba(variables.$shelby-gray, 0.85);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }

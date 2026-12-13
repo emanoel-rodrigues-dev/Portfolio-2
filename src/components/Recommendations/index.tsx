@@ -1,3 +1,5 @@
+import { SectionHeader } from '../SectionHeader';
+import { revealDelay } from '../../utils/revealDelay';
 import styles from './Recommendations.module.scss';
 
 const recommendations = [
@@ -27,38 +29,36 @@ const recommendations = [
 export function Recommendations() {
   return (
     <section className={styles.recommendations} aria-labelledby="recommendations-title">
-      <div className={styles.header}>
-        <div>
-          <span className={styles.eyebrow}>Feedbacks recebidos</span>
-          <h3 id="recommendations-title" className={styles.title}>
-            Recomendações
-          </h3>
-          <p className={styles.subtitle}>
-            Feedbacks recebidos no LinkedIn sobre entregas, comunicação e evolução
-            técnica.
-          </p>
-        </div>
-
-        <a
-          className={styles.link}
-          href="https://www.linkedin.com/in/emanoel-rodrigues/details/recommendations/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Ver no LinkedIn
-        </a>
-      </div>
+      <SectionHeader
+        id="recommendations-title"
+        eyebrow="Feedbacks recebidos"
+        title="Recomendações"
+        description="Feedbacks recebidos no LinkedIn sobre entregas, comunicação e evolução técnica."
+        aside={
+          <a
+            className={styles.link}
+            href="https://www.linkedin.com/in/emanoel-rodrigues/details/recommendations/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ver no LinkedIn
+            <span className={styles.arrow} aria-hidden="true">&#8599;</span>
+          </a>
+        }
+      />
 
       <div className={styles.grid}>
-        {recommendations.map((recommendation) => (
-          <article key={recommendation.name} className={styles.card}>
+        {recommendations.map((recommendation, index) => (
+          <figure key={recommendation.name} className={styles.card} data-reveal style={revealDelay(index * 110)}>
             <span className={styles.context}>{recommendation.context}</span>
-            <p className={styles.quote}>&ldquo;{recommendation.quote}&rdquo;</p>
-            <div className={styles.author}>
+            <blockquote className={styles.quote}>
+              <p>&ldquo;{recommendation.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption className={styles.author}>
               <strong>{recommendation.name}</strong>
               <span>{recommendation.role}</span>
-            </div>
-          </article>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

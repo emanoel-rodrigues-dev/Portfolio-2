@@ -1,0 +1,83 @@
+@use '../../styles/variables';
+@use '../../styles/mixins';
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.center {
+  justify-content: center;
+  text-align: center;
+
+  .title {
+    justify-content: center;
+  }
+
+  .description {
+    margin-inline: auto;
+  }
+}
+
+.text {
+  max-width: 44rem;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: variables.$shelby-gray;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: variables.$shelby-gold;
+  font-family: variables.$font-serif;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+// Short gold rule that draws itself when the header is revealed
+.rule {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 1px;
+  background-color: variables.$shelby-gold;
+  transform-origin: left center;
+
+  @include mixins.motion-ok {
+    :global(.js) & {
+      transform: scaleX(0);
+      transition: transform 900ms variables.$ease-out 200ms;
+    }
+
+    :global(.js) :global(.is-visible) & {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.description {
+  margin-top: 1rem;
+  max-width: 38rem;
+  color: variables.$shelby-gray;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.aside {
+  flex: 0 0 auto;
+}

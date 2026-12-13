@@ -21,50 +21,53 @@ function DownloadIcon() {
 export function Hero() {
   return (
     <section className={styles.hero} id="hero">
-      <div 
-        className={styles.bgImage} 
-        style={{ backgroundImage: "url('/Emanoel-Novo-Peaky.png')" }}
-      ></div>
-      <div className={styles.bgGradient}></div>
-       
+      <div className={styles.bgImage} aria-hidden="true"></div>
+      <div className={styles.bgGradient} aria-hidden="true"></div>
+
       <div className={styles.content}>
-        <h2 className={styles.subtitle}>React, Angular, TypeScript, Java e Spring Boot</h2>
+        <p className={`${styles.subtitle} ${styles.step1}`}>React, Angular, TypeScript, Java e Spring Boot</p>
         <StaggeredText
           as="h1"
           text="Emanoel Rodrigues"
           className={styles.title}
           wordClassName={styles.titleWord}
-          startDelay={120}
-          stepDelay={34}
+          startDelay={260}
+          stepDelay={38}
         />
-        <p className={styles.description}>
+        <span className={styles.divider} aria-hidden="true"></span>
+        <p className={`${styles.description} ${styles.step2}`}>
           Desenvolvedor Full Stack com 3 anos de experiência em produção, graduado em Análise e Desenvolvimento de Sistemas e graduando em Redes de Computadores.<br />{' '}
           <span className={styles.descriptionHighlight}>
             Atuação full stack com React, Angular, Next.js, TypeScript, Java, Spring Boot e APIs REST.
           </span>
         </p>
-        
-        <div className={styles.actionButtons}>
-          <a className={`${styles.btn} ${styles.btnOutline}`} href="https://github.com/emanoel-rodrigues-dev" target="_blank" rel="noreferrer">GitHub</a>
-          <a className={`${styles.btn} ${styles.btnOutline}`} href="https://www.linkedin.com/in/emanoel-rodrigues" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className={`${styles.btn} ${styles.btnOutline}`} href="#contato">Contato</a>
-          <div className={styles.resumeOptions}>
-            <a
-              className={`${styles.btn} ${styles.btnPrimary} ${styles.btnWithIcon} ${styles.resumeBtn}`}
-              href={resume.href}
-              download={resume.download}
-              aria-label="Baixar currículo"
-            >
-              <DownloadIcon />
-              <span className={styles.resumeText}>
-                <span>{resume.label}</span>
-                <small>{resume.detail}</small>
-              </span>
-            </a>
+
+        <div className={`${styles.actionButtons} ${styles.step3}`}>
+          <a
+            className={styles.resumeBtn}
+            href={resume.href}
+            download={resume.download}
+            aria-label="Baixar currículo"
+          >
+            <DownloadIcon />
+            <span className={styles.resumeText}>
+              <span>{resume.label}</span>
+              <small>{resume.detail}</small>
+            </span>
+          </a>
+          <div className={styles.secondaryActions}>
+            <a className={styles.btn} href="https://github.com/emanoel-rodrigues-dev" target="_blank" rel="noreferrer">GitHub</a>
+            <a className={styles.btn} href="https://www.linkedin.com/in/emanoel-rodrigues" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className={styles.btn} href="#contato">Contato</a>
           </div>
         </div>
       </div>
 
+      <a className={styles.scrollCue} href="#sobre" aria-label="Ir para a seção Sobre">
+        <span className={styles.scrollTrack} aria-hidden="true">
+          <span className={styles.scrollDot}></span>
+        </span>
+      </a>
     </section>
   );
 }

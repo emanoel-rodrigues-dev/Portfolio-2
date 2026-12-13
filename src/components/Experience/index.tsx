@@ -1,5 +1,7 @@
 import styles from './Experience.module.scss';
 import type { ReactNode } from 'react';
+import { SectionHeader } from '../SectionHeader';
+import { revealDelay } from '../../utils/revealDelay';
 
 const experiences: {
   id: number;
@@ -123,31 +125,31 @@ const experiences: {
 
 export function Experience() {
   return (
-    <section className={styles.experience} id="experiencia">
-      <h3 className={styles.sectionTitle}>Jornada Profissional</h3>
-      <div className={styles.timeline}>
-        {experiences.map((exp) => (
-          <div key={exp.id} className={styles.timelineItem}>
-            <div className={styles.iconMarker}>
-              <svg className={styles.svgIcon} fill="currentColor" viewBox={exp.viewBox || "0 0 20 20"}>
+    <section className={styles.experience} id="experiencia" aria-labelledby="experiencia-title">
+      <SectionHeader id="experiencia-title" title="Jornada Profissional" align="center" />
+      <ol className={styles.timeline}>
+        {experiences.map((exp, index) => (
+          <li key={exp.id} className={styles.timelineItem}>
+            <div className={styles.iconMarker} data-reveal="scale">
+              <svg className={styles.svgIcon} fill="currentColor" viewBox={exp.viewBox || "0 0 20 20"} aria-hidden="true">
                 {exp.icon}
               </svg>
             </div>
-            <div className={styles.contentCard}>
+            <article className={styles.contentCard} data-reveal={index % 2 === 0 ? 'right' : 'left'} style={revealDelay(80)}>
               <div className={styles.cardHeader}>
                 <span className={styles.companyName}>{exp.company}</span>
                 <span className={styles.period}>{exp.period}</span>
               </div>
-              <h4 className={styles.role}>{exp.role}</h4>
+              <h3 className={styles.role}>{exp.role}</h3>
               <ul className={styles.highlightsList}>
                 {exp.highlights.map((highlight, idx) => (
                   <li key={idx}>{highlight}</li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

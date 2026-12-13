@@ -1,15 +1,16 @@
 import styles from './Footer.module.scss';
+import { revealDelay } from '../../utils/revealDelay';
 
 export function Footer() {
   return (
     <footer className={styles.footer} id="contato">
       <div className={styles.container}>
-        <h3 className={styles.title}>Entre em Contato</h3>
-        <p className={styles.quote}>
+        <h2 className={styles.title} data-reveal>Entre em Contato</h2>
+        <p className={styles.quote} data-reveal style={revealDelay(100)}>
           "A inteligência é uma coisa preciosa, não é mesmo? Frequentemente chega tarde demais." — Peaky Blinders
         </p>
 
-        <div className={styles.contactInfo}>
+        <div className={styles.contactInfo} data-reveal style={revealDelay(180)}>
           <div className={styles.contactGroup}>
             <span className={styles.contactLabel}>Email Profissional</span>
             <a className={styles.contactLink} href="mailto:contato@emanoelrodrigues.dev">
@@ -29,7 +30,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className={styles.socialLinks}>
+        <div className={styles.socialLinks} data-reveal style={revealDelay(240)}>
           <a className={styles.socialLink} href="https://github.com/emanoel-rodrigues-dev" target="_blank" rel="noreferrer">
             GitHub
           </a>

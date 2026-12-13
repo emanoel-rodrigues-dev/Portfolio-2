@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import styles from './Projects.module.scss';
+import { revealDelay } from '../../utils/revealDelay';
 
 interface ProjectCardProps {
+  revealIndex?: number;
   project: {
     category: string;
     title: string;
@@ -18,57 +19,46 @@ interface ProjectCardProps {
   };
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+function ExpandIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+  );
+}
+
+export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const previewTitleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const imageAlt = project.imageAlt ?? `Tela do projeto ${project.title}`;
-  const mediaButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
+  // <dialog> nativo: prende o foco, fecha com Esc e devolve o foco a quem abriu
   useEffect(() => {
-    if (!isPreviewOpen) {
-      return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isPreviewOpen && !dialog.open) {
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
     }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsPreviewOpen(false);
-      }
-
-      if (event.key === 'Tab') {
-        event.preventDefault();
-        closeButtonRef.current?.focus();
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    const triggerButton = mediaButtonRef.current;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', handleKeyDown);
-    closeButtonRef.current?.focus();
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleKeyDown);
-      triggerButton?.focus();
-    };
+    if (!isPreviewOpen && dialog.open) dialog.close();
   }, [isPreviewOpen]);
 
+  const handleClose = () => {
+    document.body.style.overflow = '';
+    setIsPreviewOpen(false);
+  };
+
   return (
-    <article className={styles.projectCard}>
-      <div className={styles.cardHeader}>
-        <span className={styles.category}>{project.category}</span>
-        <div className={styles.metaGroup}>
-          {project.period && <span className={styles.period}>{project.period}</span>}
-          <span className={styles.kind}>{project.kind}</span>
-        </div>
-      </div>
+    <article className={styles.projectCard} data-reveal style={revealDelay(revealIndex * 120)}>
       {project.image && (
         <>
           <button
             type="button"
-            ref={mediaButtonRef}
             className={`${styles.mediaFrame} ${isImageLoaded ? styles.mediaFrameLoaded : ''}`}
             onClick={() => setIsPreviewOpen(true)}
             aria-label={`Ampliar imagem do projeto ${project.title}`}
@@ -78,66 +68,80 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <img
                 src={project.image}
                 alt={imageAlt}
+                width={1600}
+                height={900}
                 loading="lazy"
                 decoding="async"
                 onLoad={() => setIsImageLoaded(true)}
               />
             </picture>
-            <span className={styles.mediaIcon} aria-hidden="true"></span>
+            <span className={styles.mediaIcon} aria-hidden="true">
+              <ExpandIcon />
+            </span>
           </button>
-          {isPreviewOpen && createPortal(
-            <div
-              className={styles.previewOverlay}
-              onMouseDown={() => setIsPreviewOpen(false)}
-            >
-              <div
-                className={styles.previewDialog}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={previewTitleId}
-                onMouseDown={(event) => event.stopPropagation()}
-              >
-                <div className={styles.previewHeader}>
-                  <div>
-                    <span className={styles.previewCategory}>{project.category}</span>
-                    <h5 id={previewTitleId}>{project.title}</h5>
-                  </div>
-                  <button
-                    type="button"
-                    ref={closeButtonRef}
-                    className={styles.previewClose}
-                    onClick={() => setIsPreviewOpen(false)}
-                    aria-label="Fechar imagem ampliada"
-                  >
-                    <span aria-hidden="true"></span>
-                  </button>
+
+          <dialog
+            ref={dialogRef}
+            className={styles.previewDialog}
+            aria-labelledby={previewTitleId}
+            onClose={handleClose}
+            onClick={(event) => {
+              // Clique fora do conteúdo (no backdrop) fecha
+              if (event.target === event.currentTarget) handleClose();
+            }}
+          >
+            <div className={styles.previewInner}>
+              <div className={styles.previewHeader}>
+                <div>
+                  <span className={styles.previewCategory}>{project.category}</span>
+                  <h3 id={previewTitleId}>{project.title}</h3>
                 </div>
+                <button
+                  type="button"
+                  autoFocus
+                  className={styles.previewClose}
+                  onClick={handleClose}
+                  aria-label="Fechar imagem ampliada"
+                >
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+              {isPreviewOpen && (
                 <picture>
                   {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
-                  <img src={project.image} alt={imageAlt} decoding="async" />
+                  <img src={project.image} alt={imageAlt} width={1600} height={900} decoding="async" />
                 </picture>
-              </div>
-            </div>,
-            document.body
-          )}
+              )}
+            </div>
+          </dialog>
         </>
       )}
-      <h4 className={styles.title}>{project.title}</h4>
-      <p className={styles.description}>{project.description}</p>
-      <div className={styles.caseInfo}>
-        <div className={styles.caseItem}>
-          <span className={styles.caseLabel}>Atuação</span>
-          <p>{project.role}</p>
+
+      <div className={styles.cardBody}>
+        <div className={styles.cardHeader}>
+          <span className={styles.category}>{project.category}</span>
+          <div className={styles.metaGroup}>
+            {project.period && <span className={styles.period}>{project.period}</span>}
+            <span className={styles.kind}>{project.kind}</span>
+          </div>
         </div>
-        <div className={styles.caseItem}>
-          <span className={styles.caseLabel}>Entrega</span>
-          <p>{project.outcome}</p>
-        </div>
-      </div>
-      <div className={styles.tags}>
-        {project.tags.map(tag => (
-          <span key={tag} className={styles.tag}>{tag}</span>
-        ))}
+        <h3 className={styles.title}>{project.title}</h3>
+        <p className={styles.description}>{project.description}</p>
+        <dl className={styles.caseInfo}>
+          <div className={styles.caseItem}>
+            <dt className={styles.caseLabel}>Atuação</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div className={styles.caseItem}>
+            <dt className={styles.caseLabel}>Entrega</dt>
+            <dd>{project.outcome}</dd>
+          </div>
+        </dl>
+        <ul className={styles.tags} aria-label="Tecnologias">
+          {project.tags.map(tag => (
+            <li key={tag} className={styles.tag}>{tag}</li>
+          ))}
+        </ul>
       </div>
     </article>
   );

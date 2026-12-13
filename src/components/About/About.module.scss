@@ -2,7 +2,7 @@
 @use '../../styles/mixins';
 
 .about {
-  margin-bottom: 8rem;
+  padding-block: clamp(5rem, 10vw, 8rem);
 }
 
 .grid {
@@ -11,7 +11,8 @@
   align-items: center;
 
   @include mixins.respond-to(variables.$md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 5rem;
   }
 }
 
@@ -27,29 +28,18 @@
   @include mixins.respond-to(variables.$md) { order: 2; }
 }
 
-.sectionTitle {
-  color: variables.$shelby-gold;
-  font-family: variables.$font-serif;
-  font-size: 1.875rem;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.titleLine {
-  height: 1px;
-  width: 3rem;
-  background-color: variables.$shelby-gold;
-}
-
 .description {
   color: variables.$shelby-gray;
-  font-size: 1.125rem;
-  line-height: 1.625;
-  
-  p {
-    margin-bottom: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 38rem;
+
+  @include mixins.respond-to(variables.$md) {
+    font-size: 1.125rem;
+  }
+
+  p + p {
+    margin-top: 1.25rem;
   }
 }
 
@@ -68,12 +58,43 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  max-width: 32rem;
 }
 
 .roleCard {
-  padding: 1rem;
-  border-left: 1px solid rgba(variables.$shelby-gold, 0.3);
-  background-color: rgba(variables.$white, 0.05);
+  position: relative;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid variables.$line-subtle;
+  border-radius: variables.$radius-md;
+  background-color: variables.$surface-raised;
+  overflow: hidden;
+  transition: border-color variables.$dur-base variables.$ease-standard;
+
+  // Linha dourada no topo que cresce no hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: variables.$shelby-gold;
+    transform: scaleX(0.25);
+    transform-origin: left center;
+    transition: transform 500ms variables.$ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  @include mixins.hover-fine {
+    &:hover {
+      border-color: variables.$line-gold;
+
+      &::before { transform: scaleX(1); }
+    }
+  }
 }
 
 .roleTitle {
@@ -81,14 +102,18 @@
   font-size: 1.5rem;
   font-family: variables.$font-serif;
   color: variables.$shelby-gold;
+  line-height: 1.2;
 }
 
 .roleSubtitle {
+  display: block;
+  margin-top: 0.35rem;
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: variables.$shelby-gray;
 }
+
 .imageWrapper {
   display: flex;
   flex-direction: column;
@@ -99,57 +124,86 @@
   margin: 0 auto;
 }
 
+// Controle segmentado com indicador deslizante
 .toggleWrapper {
-  display: flex;
-  background-color: rgba(variables.$shelby-slate, 0.8);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   padding: 0.25rem;
-  border: 1px solid rgba(variables.$shelby-gold, 0.4);
-  border-radius: 0.125rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(4px);
+  border: 1px solid variables.$line-gold;
+  border-radius: variables.$radius-md;
+  background-color: rgba(variables.$shelby-slate, 0.8);
+}
+
+.toggleIndicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 4px;
+  background-color: variables.$shelby-gold;
+  transition: transform 420ms variables.$ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.indicatorRight {
+  transform: translateX(100%);
 }
 
 .toggleBtn {
-  padding: 0.5rem 1.25rem;
-  font-size: 10px;
+  position: relative;
+  z-index: 1;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   font-weight: 700;
-  transition: all 0.5s;
-}
-
-.btnActive {
-  background-color: variables.$shelby-gold;
-  color: variables.$shelby-charcoal;
-}
-
-.btnInactive {
   color: variables.$shelby-gray;
+  transition: color variables.$dur-base variables.$ease-standard;
+
   &:hover {
     color: variables.$shelby-gold;
   }
+}
+
+.btnActive,
+.btnActive:hover {
+  color: variables.$shelby-charcoal;
 }
 
 .imageContainer {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  
-  @media (hover: hover) {
+
+  @include mixins.hover-fine {
     &:hover .borderEffect {
       border-color: variables.$shelby-gold;
+      transform: translate(6px, 6px);
     }
-  }
-  &:active .borderEffect {
-    border-color: variables.$shelby-gold;
+
+    &:hover .photoActive {
+      transform: scale(1.03);
+    }
   }
 }
 
 .borderEffect {
   position: absolute;
-  top: -1rem; left: -1rem; right: -1rem; bottom: -1rem;
+  inset: -1rem;
   border: 1px solid rgba(variables.$shelby-gold, 0.2);
-  transition: border-color 0.7s;
+  transition:
+    border-color variables.$dur-slow variables.$ease-out,
+    transform variables.$dur-slow variables.$ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none !important;
+  }
 }
 
 .imageOverflow {
@@ -157,46 +211,46 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(variables.$white, 0.05);
+  background-color: variables.$shelby-slate;
 }
 
+// Troca de foto: crossfade + leve zoom de assentamento
 .photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: all 1s;
-  
-  @media (hover: hover) {
-    &:hover {
-      filter: grayscale(100%) !important;
-    }
-  }
-  
-  &:active {
-    filter: grayscale(100%) !important;
+  transition:
+    opacity 600ms variables.$ease-standard,
+    transform 900ms variables.$ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 200ms linear;
+    transform: none !important;
   }
 }
 
 .photoActive {
   opacity: 1;
-  z-index: 20;
-  filter: grayscale(0);
+  z-index: 2;
+  transform: scale(1);
 }
 
 .photoInactive {
   opacity: 0;
-  z-index: 10;
-  filter: grayscale(0);
+  z-index: 1;
+  transform: scale(1.06);
 }
+
 .cornerTL, .cornerTR, .cornerBL, .cornerBR {
   position: absolute;
+  z-index: 3;
   width: 1.5rem;
   height: 1.5rem;
   border-color: variables.$shelby-gold;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .cornerTL { top: -0.25rem; left: -0.25rem; border-top: 2px solid; border-left: 2px solid; }
