@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import styles from './Hero.module.scss';
 import { StaggeredText } from '../ReactBits/StaggeredText';
 
@@ -18,14 +19,16 @@ function DownloadIcon() {
   );
 }
 
-export function Hero() {
+export function Hero({ children }: { children?: ReactNode }) {
   return (
     <section className={styles.hero} id="hero">
-      <div className={styles.bgImage} aria-hidden="true"></div>
+      <div data-layer="portrait" className={styles.bgImage} aria-hidden="true"></div>
       <div className={styles.bgGradient} aria-hidden="true"></div>
 
-      <div className={styles.content}>
-        <p className={`${styles.subtitle} ${styles.step1}`}>React, Angular, TypeScript, Java e Spring Boot</p>
+      {children}
+
+      <div data-layer="copy" className={styles.content}>
+        <p data-layer="kicker" className={`${styles.subtitle} ${styles.step1}`}>React, Next.js, Angular, TypeScript, Java e Spring Boot</p>
         <StaggeredText
           as="h1"
           text="Emanoel Rodrigues"
@@ -34,15 +37,12 @@ export function Hero() {
           startDelay={260}
           stepDelay={38}
         />
-        <span className={styles.divider} aria-hidden="true"></span>
-        <p className={`${styles.description} ${styles.step2}`}>
-          Desenvolvedor Full Stack com 3 anos de experiência em produção, graduado em Análise e Desenvolvimento de Sistemas e graduando em Redes de Computadores.<br />{' '}
-          <span className={styles.descriptionHighlight}>
-            Atuação full stack com React, Angular, Next.js, TypeScript, Java, Spring Boot e APIs REST.
-          </span>
+        <span data-layer="rule" className={styles.divider} aria-hidden="true"></span>
+        <p data-layer="description" className={`${styles.description} ${styles.step2}`}>
+          Desenvolvedor Full Stack com 3 anos de experiência em produção.
         </p>
 
-        <div className={`${styles.actionButtons} ${styles.step3}`}>
+        <div data-layer="actions" className={`${styles.actionButtons} ${styles.step3}`}>
           <a
             className={styles.resumeBtn}
             href={resume.href}
@@ -63,7 +63,7 @@ export function Hero() {
         </div>
       </div>
 
-      <a className={styles.scrollCue} href="#sobre" aria-label="Ir para a seção Sobre">
+      <a data-layer="cue" className={styles.scrollCue} href="#sobre" aria-label="Ir para a seção Sobre">
         <span className={styles.scrollTrack} aria-hidden="true">
           <span className={styles.scrollDot}></span>
         </span>

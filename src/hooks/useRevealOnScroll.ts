@@ -14,6 +14,7 @@ export function useRevealOnScroll() {
       return;
     }
 
+    const preview = document.querySelector('[data-motion]') !== null;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -23,10 +24,25 @@ export function useRevealOnScroll() {
           }
         });
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+      preview
+        ? { rootMargin: '0px 0px -3% 0px', threshold: 0.01 }
+        : { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // A keyboard jump can reach a card before the observer runs.
+    const revealFocused = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const target = event.target.closest('[data-reveal]');
+      if (target) {
+        target.classList.add('is-visible');
+        observer.unobserve(target);
+      }
+    };
+    document.addEventListener('focusin', revealFocused);
+    return () => {
+      document.removeEventListener('focusin', revealFocused);
+      observer.disconnect();
+    };
   }, []);
 }

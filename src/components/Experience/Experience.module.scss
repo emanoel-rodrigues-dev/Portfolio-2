@@ -15,8 +15,14 @@ $line-x-mobile: 1.25rem;
   list-style: none;
   view-timeline-name: --journey;
 
+  // No desktop os cards alternam de lado e se encaixam: cada um começa na altura
+  // em que o anterior ainda está aberto, sem deixar um lado da linha vazio.
   @include mixins.respond-to(variables.$md) {
-    gap: 3.5rem;
+    gap: 0;
+
+    > li + li {
+      margin-top: -6rem;
+    }
   }
 
   // Trilho apagado

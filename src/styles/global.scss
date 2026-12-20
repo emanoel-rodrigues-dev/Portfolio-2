@@ -108,3 +108,6 @@ button {
     transform: none;
   }
 }
+
+// Optional scroll plane, transparent to layout outside the motion previews.
+[data-layer='surface'] { display: contents; }

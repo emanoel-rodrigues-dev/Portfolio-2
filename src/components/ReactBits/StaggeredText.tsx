@@ -26,15 +26,20 @@ export function StaggeredText({
       <span className={styles.content} aria-hidden="true">
         {words.map((word, wordIndex) => (
           <span key={`${word}-${wordIndex}`} className={`${styles.word} ${wordClassName}`}>
-            {Array.from(word).map((char) => {
+            {Array.from(word).map((char, position) => {
               const delay = startDelay + charIndex * stepDelay;
               charIndex += 1;
 
               return (
                 <span
                   key={`${char}-${charIndex}`}
+                  data-letter={char}
                   className={styles.char}
-                  style={{ '--char-delay': `${delay}ms` } as CSSProperties}
+                  style={{
+                    '--char-delay': `${delay}ms`,
+                    '--index': charIndex - 1,
+                    '--offset': position - (word.length - 1) / 2,
+                  } as CSSProperties}
                 >
                   {char}
                 </span>

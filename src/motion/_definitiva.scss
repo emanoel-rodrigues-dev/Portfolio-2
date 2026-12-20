@@ -1,0 +1,68 @@
+@use '../styles/variables' as v;
+
+[data-motion='definitiva'] {
+  --letter: silk;
+  --letter-time: 1210ms;
+  --beat: 38ms;
+  --lead: 775ms;
+  --enter: silk;
+  h1 > span > span:last-child { --wave: -1; }
+  [data-letter] {
+    translate: 0 calc(var(--wave, 1) * var(--travel) * 1em * sin(var(--index) * .75 + var(--travel) * 6));
+  }
+
+  --media: aperture;
+  --media-ease: cubic-bezier(.24, .04, .16, 1);
+
+  // Rolagem mais calma que a Aurora pura, para não competir com a leitura
+  --skew: -5deg;
+  --lift: 7%;
+  --zoom: .12;
+
+  @media (hover: hover) and (pointer: fine) {
+    h1 {
+      transform: perspective(1200px) translate(calc(var(--mx) * .7%), calc(var(--my) * 2.2%))
+        rotateY(calc(var(--mx) * 1.5deg)) rotateX(calc(var(--my) * -1.2deg));
+      transition: transform 760ms var(--arrive);
+    }
+  }
+
+  [data-layer='photo'] img[data-active] {
+    animation: none;
+    clip-path: circle(0% at 50% 32%);
+    transition: clip-path 190ms v.$ease-in, transform 900ms var(--arrive);
+    &[data-active='true'] {
+      clip-path: circle(90% at 50% 32%);
+      transition: clip-path 540ms var(--media-ease) 190ms, transform 900ms var(--arrive);
+    }
+  }
+
+  #projetos {
+    --slide: -8%;
+    --spin: -9deg;
+    --turn: -14deg;
+    --zoom: -.09;
+    --skew: 0deg;
+    article.is-visible:not(:has(:focus-visible)) {
+      animation-name: fan;
+      animation-duration: 760ms;
+    }
+    @media (max-width: 767px) {
+      --slide: -4%;
+      --spin: -5deg;
+      --turn: -8deg;
+    }
+  }
+
+  // As fotos inclinam dentro da moldura; o botão do projeto não se move
+  @media (hover: hover) and (pointer: fine) {
+    [data-layer='photo'], [data-layer='case']:not(:focus-visible) picture {
+      transform: perspective(1000px) rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 3deg));
+      transition: transform 560ms var(--arrive);
+    }
+    [data-layer='frame'] > :first-child {
+      translate: calc(var(--mx) * -10px) calc(var(--my) * -10px);
+      transition: translate 760ms var(--arrive);
+    }
+  }
+}

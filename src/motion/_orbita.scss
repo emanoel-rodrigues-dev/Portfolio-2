@@ -1,0 +1,97 @@
+@use '../styles/variables' as v;
+
+[data-motion='orbita'] {
+  --letter: backflip;
+  --letter-time: 1180ms;
+  --letter-ease: cubic-bezier(.22,.87,.16,1.12);
+  --beat: 32ms;
+  --enter: unfold;
+  --duration: 1020ms;
+  --media: from-depth;
+  --lead: 610ms;
+  --side: 1;
+
+  .orbits {
+    position: absolute;
+    width: min(108vw, 58rem);
+    top: var(--center);
+    left: 50%;
+    translate: -50% -50%;
+    rotate: calc(var(--mx) * -12deg + var(--travel) * 80deg);
+    transition: rotate 700ms v.$ease-out;
+    overflow: visible;
+    opacity: 0;
+    animation: orbital-fade 3.6s ease-in-out backwards;
+    ellipse {
+      stroke: currentColor;
+      stroke-width: .85;
+      stroke-dasharray: 1;
+      animation: trace 2400ms var(--arrive) calc(var(--i) * 120ms) backwards;
+    }
+    circle {
+      fill: v.$shelby-gold-light;
+      offset-path: ellipse(402px 136px at 420px 240px);
+      animation: satellite 3600ms cubic-bezier(.22,.75,.25,1) calc(var(--i) * 110ms) backwards;
+    }
+  }
+  [data-layer='portrait'] {
+    transform: translate(calc(var(--mx) * -2%), calc(var(--my) * -2%))
+      scale(calc(1 + (abs(var(--mx)) + abs(var(--my))) * .05 + var(--travel) * .18));
+    transition: transform 900ms var(--arrive);
+  }
+  h1 {
+    translate: calc(var(--mx) * 1.7%) calc(var(--my) * 6% - var(--travel) * 44%);
+    transition: translate .55s var(--arrive), rotate .65s var(--arrive);
+    rotate: y calc(var(--mx) * 3deg);
+    transform: perspective(700px) rotateX(calc(var(--travel) * 70deg));
+  }
+  [data-letter] { transform-origin: 50% 100%; }
+  [data-reveal='left'], #projetos article:nth-child(even), figure:nth-child(even) { --side: -1; }
+  [data-layer='case'], [data-layer='frame'] {
+    --mx: 0;
+    --my: 0;
+    transform: perspective(900px) rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 3deg));
+    transition: transform .6s var(--arrive);
+  }
+  [data-layer='frame'] > :first-child {
+    translate: calc(var(--mx) * -12px) calc(var(--my) * -12px);
+    transition: translate .8s var(--arrive);
+  }
+  [data-layer='case'] picture {
+    translate: calc(var(--mx) * -1.4%) calc(var(--my) * -1.8%);
+    transition: translate .8s var(--arrive);
+  }
+  [data-layer='case'] picture::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: radial-gradient(circle at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%),
+      rgba(v.$shelby-gold-light,.17), transparent 40%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  [data-layer='case']:hover picture::after { opacity: 1; }
+}
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes satellite { to { offset-distance: 100%; } }
+@keyframes orbital-fade {
+  0%, 100% { opacity: 0; }
+  15%, 43% { opacity: .47; }
+}
+@keyframes backflip {
+  from { opacity: 0; transform: perspective(4em) rotateX(-110deg) translateZ(1.04em); }
+  58% { opacity: 1; }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateZ(-190px) rotateY(calc(var(--side) * -36deg)) rotateX(12deg);
+  }
+}
+@keyframes from-depth {
+  from { opacity: 0; transform: perspective(800px) rotateX(-28deg) translateZ(160px); }
+}

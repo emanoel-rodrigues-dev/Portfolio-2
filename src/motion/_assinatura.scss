@@ -1,0 +1,100 @@
+@use '../styles/variables' as v;
+
+[data-motion='assinatura'] {
+  --opening: 1280ms;
+  --background: close-up;
+  --enter: screening;
+  --letter: signature-type;
+  --letter-time: 980ms;
+  --start: 190ms;
+  --beat: 22ms;
+  --lead: 810ms;
+  --media: aperture;
+  --media-ease: cubic-bezier(.24, .04, .16, 1);
+
+  .motion-fx {
+    isolation: isolate;
+    canvas {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      mask-image: linear-gradient(black calc(var(--center) + 1rem),
+        transparent calc(var(--center) + clamp(6rem, 4rem + 8vw, 10rem)));
+      @media (max-width: 767px) { opacity: .76; }
+    }
+  }
+  [data-layer='kicker'] { animation-delay: 510ms; }
+  h1 {
+    translate: 0 calc(var(--travel) * -32%);
+    transform: perspective(1100px) translate(calc(var(--mx) * 1.15%), calc(var(--my) * 4%))
+      rotateY(calc(var(--mx) * 2.4deg)) rotateX(calc(var(--my) * -2deg));
+    transition: transform 640ms var(--arrive);
+  }
+
+  h1 > span > span { --direction: 1; }
+  h1 > span > span:last-child { --direction: -1; }
+  [data-letter] {
+    position: relative;
+    &::before {
+      content: attr(data-letter);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: .8px v.$shelby-gold;
+      text-shadow: none;
+      pointer-events: none;
+      opacity: 0;
+      --distance: .48;
+      animation: outline-echo 770ms var(--arrive) calc(var(--start) + var(--index) * var(--beat)) backwards;
+    }
+  }
+
+  // Close on the eyes before opening the other portrait. The outer frame still
+  // uses the same aperture animation as the project thumbnails on scroll.
+  [data-layer='photo'] img[data-active] {
+    animation: none;
+    clip-path: circle(0% at 50% 32%);
+    transition: clip-path 190ms v.$ease-in, transform 900ms var(--arrive);
+    &[data-active='true'] {
+      clip-path: circle(90% at 50% 32%);
+      transition: clip-path 540ms var(--media-ease) 190ms, transform 900ms var(--arrive);
+    }
+  }
+
+  #projetos {
+    --slide: -8%;
+    --spin: -9deg;
+    --turn: -14deg;
+    --zoom: -.09;
+    article.is-visible:not(:has(:focus-visible)) {
+      animation-name: fan;
+      animation-duration: 760ms;
+    }
+    @media (max-width: 767px) {
+      --slide: -4%;
+      --spin: -5deg;
+      --turn: -8deg;
+    }
+  }
+
+  // Tilt the artwork inside the frame so the dialog still opens from a stable button.
+  @media (hover: hover) and (pointer: fine) {
+    [data-layer='photo'], [data-layer='case']:not(:focus-visible) picture {
+      transform: perspective(1000px) rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 3deg));
+      transition: transform 560ms var(--arrive);
+    }
+    [data-layer='frame'] > :first-child {
+      translate: calc(var(--mx) * -11px) calc(var(--my) * -11px);
+      transition: translate 760ms var(--arrive);
+    }
+  }
+}
+
+@keyframes signature-type {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--offset) * .11em)) scale(1.12);
+    color: v.$shelby-gold-light;
+  }
+  38% { opacity: 1; }
+}

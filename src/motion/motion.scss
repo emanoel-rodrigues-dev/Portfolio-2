@@ -1,0 +1,167 @@
+@use '../styles/variables' as v;
+@use 'sass:meta';
+
+.motion-fx { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] {
+    --arrive: #{v.$ease-out};
+    --glide: cubic-bezier(.65, 0, .15, 1);
+    --travel: 0;
+    --mx: 0;
+    --my: 0;
+    --enter: lift;
+    --duration: 800ms;
+    --media: lift;
+    --media-ease: cubic-bezier(.32,.06,.2,1);
+    --lead: 640ms;
+    --letter: lift;
+    --beat: 28ms;
+    --start: 120ms;
+
+    .motion-fx {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      color: v.$shelby-gold;
+    }
+
+    [data-layer='portrait'] {
+      animation: var(--background, settle-in) 1800ms var(--arrive) backwards;
+      translate: 0 calc(var(--travel) * 24%);
+    }
+
+    [data-letter] {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      animation: var(--letter) var(--letter-time, 920ms) var(--letter-ease, var(--arrive))
+        calc(var(--start) + var(--index) * var(--beat)) backwards;
+    }
+
+    [data-layer='kicker'] { animation: var(--enter) 800ms var(--arrive) 140ms backwards; }
+    [data-layer='description'] {
+      animation: read-in 470ms var(--arrive) var(--lead) backwards;
+    }
+    [data-layer='rule'] {
+      animation: rule-in 980ms var(--arrive) calc(var(--lead) - 130ms) backwards;
+    }
+    [data-layer='actions'] {
+      animation: none;
+      a {
+        --i: 0;
+        animation: read-in 470ms var(--arrive)
+          calc(var(--lead) + 65ms + var(--i) * 45ms) backwards;
+        &:nth-child(2) { --i: 2; }
+        &:nth-child(3) { --i: 3; }
+      }
+      div a:first-child { --i: 1; }
+      [download]:is(:hover, :focus-visible) svg { animation: download 540ms var(--arrive); }
+    }
+
+    [data-layer='cue'] { animation-delay: calc(var(--lead) + 350ms); }
+    [data-layer='case'] picture, [data-layer='photo'] { transform-origin: center; }
+    // Keep the previous portrait underneath until the new image covers the frame.
+    [data-layer='photo'] img {
+      opacity: 1;
+      transition: transform 900ms var(--arrive);
+    }
+    [data-layer='photo'] img[data-active='true'] {
+      animation: var(--media) 780ms var(--media-ease) backwards;
+    }
+
+    // Keep prose readable while headings and images carry each version's signature.
+    [data-reveal] {
+      transform: none;
+      transition: border-color 300ms, color 300ms, background-color 300ms;
+      &.is-visible {
+        opacity: 1;
+        animation: read-in 520ms var(--arrive) var(--reveal-delay, 0ms) backwards;
+        &:is(header, figure, h2) {
+          animation-name: var(--enter);
+          animation-duration: var(--duration);
+        }
+
+        [data-layer='case'] picture, [data-layer='photo'] {
+          animation: var(--media) 800ms var(--media-ease) var(--reveal-delay, 0ms) backwards;
+        }
+      }
+    }
+
+    #experiencia [data-reveal='scale'].is-visible {
+      animation: mark-in .7s var(--arrive) backwards;
+    }
+    #experiencia > ol::after {
+      animation: none;
+      transform: translateX(-50%) scaleY(var(--journey-fill, 1));
+    }
+    #experiencia [data-current] {
+      background-color: v.$shelby-gold;
+      color: v.$shelby-charcoal;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border: 1px solid v.$shelby-gold;
+        border-radius: inherit;
+        animation: marker-ring 750ms var(--arrive) both;
+      }
+    }
+  }
+
+  @include meta.load-css('scroll');
+  @include meta.load-css('editions');
+  @include meta.load-css('cinema');
+  @include meta.load-css('cortes');
+  @include meta.load-css('orbita');
+  @include meta.load-css('eco');
+  @include meta.load-css('particulas');
+  @include meta.load-css('assinatura');
+  @include meta.load-css('definitiva');
+
+  // Keyboard focus takes priority, including during the staggered entrance.
+  [data-motion] :is(a,button):focus-visible,
+  [data-motion] [data-reveal]:has(:focus-visible),
+  [data-motion] [data-layer='case']:focus-visible picture {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes read-in {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+@keyframes marker-ring {
+  from { opacity: .8; scale: 1; }
+  to { opacity: 0; scale: 1.85; }
+}
+
+@keyframes download {
+  25% { translate: 0 30%; }
+  55% { translate: 0 -12%; }
+}
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(2rem); }
+}
+
+@keyframes rule-in {
+  from { scale: 0 1; opacity: 0; }
+  52% { scale: 2.8 1; }
+}
+
+@keyframes mark-in {
+  from { opacity: 0; scale: .25; rotate: -45deg; }
+  65% { scale: 1.12; }
+}
+
+@keyframes settle-in {
+  from { opacity: .08; transform: scale(1.14); }
+}
+
+// Changing the OS setting during a preview must not flash the hover fill.
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] [data-layer='actions'] a::before { transition: none; }
+}

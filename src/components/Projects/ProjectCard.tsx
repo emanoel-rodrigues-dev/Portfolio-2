@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
+import { useProjectPreview } from './useProjectPreview';
 import styles from './Projects.module.scss';
 import { revealDelay } from '../../utils/revealDelay';
 
@@ -31,27 +32,10 @@ function ExpandIcon() {
 }
 
 export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const { trigger, dialog, open, close, onClose, mounted } = useProjectPreview();
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const previewTitleId = useId();
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const imageAlt = project.imageAlt ?? `Tela do projeto ${project.title}`;
-
-  // <dialog> nativo: prende o foco, fecha com Esc e devolve o foco a quem abriu
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (isPreviewOpen && !dialog.open) {
-      dialog.showModal();
-      document.body.style.overflow = 'hidden';
-    }
-    if (!isPreviewOpen && dialog.open) dialog.close();
-  }, [isPreviewOpen]);
-
-  const handleClose = () => {
-    document.body.style.overflow = '';
-    setIsPreviewOpen(false);
-  };
 
   return (
     <article className={styles.projectCard} data-reveal style={revealDelay(revealIndex * 120)}>
@@ -59,35 +43,43 @@ export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
         <>
           <button
             type="button"
+            ref={trigger}
+            data-layer="case"
             className={`${styles.mediaFrame} ${isImageLoaded ? styles.mediaFrameLoaded : ''}`}
-            onClick={() => setIsPreviewOpen(true)}
+            onClick={open}
             aria-label={`Ampliar imagem do projeto ${project.title}`}
           >
-            <picture>
-              {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
-              <img
-                src={project.image}
-                alt={imageAlt}
-                width={1600}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                onLoad={() => setIsImageLoaded(true)}
-              />
-            </picture>
+            <span data-layer="surface">
+              <picture>
+                {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
+                <img
+                  src={project.image}
+                  alt={imageAlt}
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => setIsImageLoaded(true)}
+                />
+              </picture>
+            </span>
             <span className={styles.mediaIcon} aria-hidden="true">
               <ExpandIcon />
             </span>
           </button>
 
           <dialog
-            ref={dialogRef}
+            ref={dialog}
             className={styles.previewDialog}
             aria-labelledby={previewTitleId}
-            onClose={handleClose}
+            onClose={onClose}
+            onCancel={event => {
+              event.preventDefault();
+              close();
+            }}
             onClick={(event) => {
               // Clique fora do conteúdo (no backdrop) fecha
-              if (event.target === event.currentTarget) handleClose();
+              if (event.target === event.currentTarget) close();
             }}
           >
             <div className={styles.previewInner}>
@@ -100,13 +92,13 @@ export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
                   type="button"
                   autoFocus
                   className={styles.previewClose}
-                  onClick={handleClose}
+                  onClick={close}
                   aria-label="Fechar imagem ampliada"
                 >
                   <span aria-hidden="true"></span>
                 </button>
               </div>
-              {isPreviewOpen && (
+              {mounted && (
                 <picture>
                   {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
                   <img src={project.image} alt={imageAlt} width={1600} height={900} decoding="async" />

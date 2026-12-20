@@ -1,0 +1,103 @@
+@use '../styles/variables' as v;
+
+[data-motion='cortes'] {
+  --letter: lock-type;
+  --letter-time: 900ms;
+  --letter-ease: cubic-bezier(.62, 0, .16, 1);
+  --beat: 18ms;
+  --enter: slide-cut;
+  --media: shutters;
+  --sign: 1;
+
+  .motion-fx {
+    z-index: -2;
+    opacity: 0;
+    animation: panels 1550ms linear backwards;
+  }
+  .slice {
+    position: absolute;
+    inset: 0;
+    background: url('/Emanoel-Novo-Peaky.png') center 30% / cover;
+    filter: grayscale(1) contrast(1.05);
+    clip-path: inset(0 calc((8 - var(--i)) * 100% / 9) 0 calc(var(--i) * 100% / 9));
+    animation: assemble 1120ms var(--glide) calc(40ms * var(--i)) backwards;
+    &:nth-child(even) { --sign: -1; }
+  }
+  [data-layer='portrait'] { animation: picture-lock 1550ms linear backwards; }
+  h1 > span > span {
+    &:last-child { --sign: -1; }
+    translate: calc(var(--sign) * var(--travel) * -70%) 0;
+  }
+  [data-letter] {
+    position: relative;
+    &::before, &::after {
+      content: attr(data-letter);
+      position: absolute;
+      inset: 0;
+      color: v.$shelby-offwhite;
+      clip-path: inset(-.1em -.06em 49.5%);
+      opacity: 0;
+      animation: splice var(--letter-time) var(--letter-ease)
+        calc(var(--start) + var(--index) * var(--beat)) backwards;
+    }
+    &::after {
+      --half: -1;
+      color: v.$shelby-gold-light;
+      clip-path: inset(50% -.06em -.1em);
+    }
+  }
+
+  [data-reveal='left'], #projetos article:nth-child(even), figure:nth-child(even) {
+    --sign: -1;
+    --enter: reverse-cut;
+  }
+
+  [data-layer='case'] picture {
+    transition: clip-path .55s var(--arrive);
+    clip-path: inset(0);
+  }
+  [data-layer='case']:hover picture { clip-path: inset(3% 1.7%); }
+}
+
+@keyframes panels {
+  0%, 60% { opacity: .47; }
+  92% { opacity: .22; }
+  to { opacity: 0; }
+}
+@keyframes picture-lock {
+  0%, 92% { opacity: 0; }
+  to { opacity: .22; }
+}
+@keyframes assemble {
+  from { translate: 0 calc(var(--sign) * 100%); }
+}
+@keyframes lock-type {
+  0%, 68% { color: transparent; text-shadow: none; }
+  88%, 100% { color: v.$shelby-offwhite; }
+}
+@keyframes splice {
+  from { opacity: 0; transform: translateX(calc(var(--sign) * var(--half, 1) * -2.2em)); }
+  38% { opacity: .82; }
+  74% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: none; }
+}
+@keyframes slide-cut {
+  from { clip-path: inset(0 100% 0 0); translate: -3rem 0; }
+  to { clip-path: inset(0 -1rem); translate: none; }
+}
+@keyframes reverse-cut {
+  from { clip-path: inset(0 0 0 100%); translate: 3rem 0; }
+  to { clip-path: inset(0 -1rem); translate: none; }
+}
+@keyframes shutters {
+  from {
+    clip-path: polygon(0 0,20% 0,20% 100%,40% 100%,40% 0,60% 0,60% 100%,80% 100%,80% 0,100% 0,
+      100% 0,80% 0,80% 100%,60% 100%,60% 0,40% 0,40% 100%,20% 100%,20% 0,0 0);
+    scale: 1.14;
+  }
+  to {
+    clip-path: polygon(0 0,20% 0,20% 0,40% 0,40% 0,60% 0,60% 0,80% 0,80% 0,100% 0,
+      100% 100%,80% 100%,80% 100%,60% 100%,60% 100%,40% 100%,40% 100%,20% 100%,20% 100%,0 100%);
+    scale: 1;
+  }
+}

@@ -1,0 +1,113 @@
+@use '../styles/variables' as v;
+
+.bar {
+  position: fixed;
+  z-index: v.$z-nav - 1;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+  gap: 0.25rem;
+  background: rgba(v.$shelby-charcoal, .97);
+  border-top: 1px solid v.$line-gold;
+
+  &[data-closed='true'] {
+    left: auto;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    padding: 0;
+    border: 1px solid v.$line-gold;
+    border-radius: v.$radius-md;
+  }
+
+  button, a, select {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border-radius: v.$radius-sm;
+    color: v.$shelby-offwhite;
+    font: 500 .875rem v.$font-sans;
+    transition: background-color .2s, color .2s;
+
+    &:hover { background: v.$shelby-slate; color: v.$shelby-gold-light; }
+  }
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  select {
+    background: v.$surface-raised;
+    border: 1px solid v.$line-gold;
+    padding-inline: .65rem;
+    color: v.$shelby-gold-light;
+    width: min(11.75rem, 100%);
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: 1rem;
+    @media (max-width: 26rem) {
+      padding-inline: .2rem;
+      font-size: .8rem;
+    }
+  }
+}
+
+.options {
+  display: none;
+  @media (min-width: 68rem) { display: flex; }
+  padding-inline: .6rem;
+  margin-inline: .15rem;
+  border-inline: 1px solid v.$line-gold;
+
+  button {
+    min-width: 2.5rem;
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+    color: v.$shelby-gray;
+    &[aria-pressed='true'] {
+      background: v.$shelby-gold;
+      color: v.$shelby-charcoal;
+      font-weight: 700;
+    }
+  }
+}
+
+@media (max-width: 23rem) {
+  .bar {
+    gap: 0;
+    padding-inline: .125rem;
+    button, a { min-width: 2.125rem; }
+  }
+}
+
+.notice {
+  display: none;
+  @media (prefers-reduced-motion: reduce) {
+    .bar[data-closed='false'] & {
+      display: block;
+      position: absolute;
+      bottom: 100%;
+      background: v.$surface-raised;
+      color: v.$shelby-offwhite;
+      font-size: .75rem;
+      padding: .25rem .75rem;
+    }
+  }
+}
+
+.bar + [data-motion] {
+  padding-bottom: calc(3.55rem + env(safe-area-inset-bottom));
+  @media (min-width: v.$md) {
+    #hero { padding-bottom: 7.5rem; }
+    [data-layer='cue'] { bottom: 3.75rem; }
+  }
+}

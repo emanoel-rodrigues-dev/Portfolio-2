@@ -1,0 +1,102 @@
+@use '../styles/variables' as v;
+
+[data-motion='eco'] {
+  --letter: rebound;
+  --letter-time: 940ms;
+  --letter-ease: cubic-bezier(.3, .02, .12, 1);
+  --beat: 42ms;
+  --start: 10ms;
+  --lead: 730ms;
+  [data-layer='kicker'] { animation-delay: 580ms; }
+  --enter: spring;
+  --media: bounce;
+  --direction: 1;
+
+  .waves {
+    position: absolute;
+    left: 50%;
+    top: var(--center);
+    width: min(56vw, 40rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    i {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(v.$shelby-gold, .62);
+      border-radius: 50%;
+      opacity: 0;
+      animation: pulse-out 1950ms cubic-bezier(.19,.53,.26,1) 160ms backwards;
+      &:nth-child(2) { animation-delay: 310ms; }
+      &:nth-child(3) { animation-delay: 460ms; }
+    }
+  }
+
+  h1 > span > span:last-child { --direction: -1; }
+  [data-letter] {
+    position: relative;
+    translate: 0 calc(var(--direction) * (var(--offset) * var(--offset) - 4) * var(--travel) * 7%);
+    &::before, &::after {
+      content: attr(data-letter);
+      pointer-events: none;
+      color: transparent;
+      -webkit-text-stroke: 1px v.$shelby-gold;
+      text-shadow: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: outline-echo 1s ease-out calc(80ms + var(--index) * var(--beat)) backwards;
+    }
+    &::after { --distance: 1.5; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-letter] {
+      transition: transform .55s var(--arrive), color .4s;
+      &:hover { transform: translateY(-.14em); color: v.$shelby-gold-light; }
+      &:has(+ :hover), &:hover + span { transform: translateY(-.06em); }
+    }
+  }
+  .is-visible :is(li, figcaption) {
+    animation: read-in 430ms var(--arrive) calc(var(--reveal-delay, 0ms) + var(--echo-delay, 110ms)) backwards;
+    @for $i from 2 through 7 {
+      &:nth-child(#{$i}) { --echo-delay: #{$i * 40 + 70}ms; }
+    }
+  }
+  [data-layer='photo'] img[data-active='true'] {
+    animation-name: bounce, echo-photo;
+  }
+  [data-layer='case']:hover img { animation: ripple .58s var(--arrive); }
+}
+@keyframes pulse-out {
+  from { scale: .14; opacity: .48; }
+  to { scale: 2.3; opacity: 0; }
+}
+@keyframes rebound {
+  from { opacity: 0; transform: translateY(calc(var(--direction) * -1.15em)) scaleY(1.6); }
+  40% { opacity: 1; transform: translateY(calc(var(--direction) * .16em)) scaleY(.88); }
+  67% { transform: translateY(calc(var(--direction) * -.07em)) scaleY(1.06); }
+  to { transform: none; }
+}
+@keyframes outline-echo {
+  from { opacity: .9; translate: 0 calc(var(--distance, 1) * var(--direction) * -.62em); }
+  75% { opacity: .38; }
+  to { opacity: 0; translate: none; }
+}
+@keyframes spring {
+  from { opacity: 0; transform: translateY(2.25rem) scale(.96); }
+  55% { opacity: 1; transform: translateY(-.35rem) scale(1.004); }
+  to { transform: none; }
+}
+@keyframes echo-photo {
+  from { opacity: 0; }
+  48% { opacity: 1; }
+}
+@keyframes ripple {
+  40% { scale: 1.025; }
+  75% { scale: .996; }
+}
+@keyframes bounce {
+  from { scale: 1.24; }
+  46% { scale: 1; }
+  68% { scale: 1.045; }
+  to { scale: 1; }
+}

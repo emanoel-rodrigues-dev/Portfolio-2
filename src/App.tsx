@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -9,13 +10,13 @@ import { Availability } from './components/Availability';
 import { Footer } from './components/Footer';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 
-function App() {
+function App({ heroEffects }: { heroEffects?: ReactNode }) {
   useRevealOnScroll();
 
   return (
     <>
       <Navbar />
-      <Hero />
+      <Hero>{heroEffects}</Hero>
       <main className="container" id="conteudo">
         <About />
         <Experience />
