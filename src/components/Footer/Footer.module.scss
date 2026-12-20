@@ -18,23 +18,13 @@
 }
 
 .title {
-  margin-bottom: 1.25rem;
+  margin-bottom: 3.5rem;
   color: variables.$shelby-gold;
   font-family: variables.$font-serif;
   font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   font-weight: 500;
   font-style: italic;
   line-height: 1.05;
-}
-
-.quote {
-  max-width: 34rem;
-  margin: 0 auto 3.5rem;
-  color: variables.$shelby-gray;
-  font-family: variables.$font-serif;
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.6;
 }
 
 .contactInfo {

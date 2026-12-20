@@ -9,7 +9,6 @@
   --enter: screening;
   --duration: 1000ms;
   --media: widescreen;
-  --background: close-up;
   --spacing: .44em;
   @media (max-width: 480px) { --spacing: .2em; }
 
@@ -23,11 +22,6 @@
       linear-gradient(110deg, transparent 40%, rgba(v.$shelby-gold, .14) 48%, transparent 56%);
     animation: sweep 2600ms var(--glide) backwards;
     opacity: 0;
-  }
-  [data-layer='portrait'] {
-    transition: transform 1000ms v.$ease-out;
-    transform: translate(calc(var(--mx) * -1%), calc(var(--my) * -1%))
-      scale(calc(1 + (abs(var(--mx)) + abs(var(--my))) * .022));
   }
   h1 {
     translate: 0 calc(var(--travel) * -36%);
@@ -78,11 +72,6 @@
     color: v.$shelby-gold-light;
   }
   45% { opacity: 1; filter: blur(0); }
-}
-
-@keyframes close-up {
-  from { opacity: .5; transform: scale(1.45); }
-  to { opacity: .22; }
 }
 
 @keyframes screening {

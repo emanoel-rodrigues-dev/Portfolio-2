@@ -16,27 +16,6 @@
   }
 }
 
-// Foto em P&B que assenta devagar (o único movimento "cinematográfico" da página)
-.bgImage {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  opacity: 0.22;
-  background-image: url('/Emanoel-Novo-Peaky.webp');
-  background-position: center 30%;
-  background-size: cover;
-  filter: grayscale(100%) contrast(1.05);
-
-  @include mixins.motion-ok {
-    animation: settle 2.4s variables.$ease-out both;
-  }
-}
-
-@keyframes settle {
-  from { opacity: 0; transform: scale(1.12); }
-  to { opacity: 0.22; transform: scale(1); }
-}
-
 .bgGradient {
   position: absolute;
   inset: 0;

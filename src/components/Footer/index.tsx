@@ -6,9 +6,6 @@ export function Footer() {
     <footer className={styles.footer} id="contato">
       <div className={styles.container}>
         <h2 className={styles.title} data-reveal>Entre em Contato</h2>
-        <p className={styles.quote} data-reveal style={revealDelay(100)}>
-          "A inteligência é uma coisa preciosa, não é mesmo? Frequentemente chega tarde demais." — Peaky Blinders
-        </p>
 
         <div className={styles.contactInfo} data-reveal style={revealDelay(180)}>
           <div className={styles.contactGroup}>

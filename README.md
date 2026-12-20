@@ -54,9 +54,9 @@ Com o Vite rodando, abra o [comparador local](http://localhost:5173/?comparar). 
 
 | Versão | Link direto | O que observar |
 | --- | --- | --- |
-| 01 Cinema | [`?motion=cinema`](http://localhost:5173/?motion=cinema) | O enquadramento se abre ao redor do nome. A foto e as letras recuam em velocidades diferentes. |
+| 01 Cinema | [`?motion=cinema`](http://localhost:5173/?motion=cinema) | O enquadramento se abre ao redor do nome. As letras recuam com a rolagem. |
 | 02 Cortes | [`?motion=cortes`](http://localhost:5173/?motion=cortes) | As faixas da foto e as duas metades das letras se encaixam. As miniaturas dos projetos surgem em faixas. |
-| 03 Órbita | [`?motion=orbita`](http://localhost:5173/?motion=orbita) | As letras giram em perspectiva. A capa, o retrato e os projetos respondem ao ponteiro. |
+| 03 Órbita | [`?motion=orbita`](http://localhost:5173/?motion=orbita) | As letras giram em perspectiva. A capa e os projetos respondem ao ponteiro. |
 | 04 Eco | [`?motion=eco`](http://localhost:5173/?motion=eco) | Contornos dourados acompanham o nome. A onda continua nos tópicos e nas tecnologias. |
 | 05 Partículas | [`?motion=particulas`](http://localhost:5173/?motion=particulas) | Pontos desenham o nome e se espalham com a rolagem. Na seção Sobre, alterne a foto para ver a transição. |
 | 06 Íris | [`?motion=iris`](http://localhost:5173/?motion=iris) | Um diafragma de nove lâminas revela o nome a partir do centro. A máscara circular volta nos projetos. |
@@ -84,7 +84,7 @@ A onda se acomoda após quatro segundos e volta a reagir ao ponteiro ou à rolag
 
 ### Camadas e rolagem
 
-Na capa, o retrato, a composição gráfica, o subtítulo, o nome, o filete dourado, a descrição e os botões se movem em planos independentes. A composição gráfica cede espaço ao texto depois da abertura. No computador, o movimento do mouse volta a ativá-la. No celular, a rolagem cumpre esse papel.
+Na capa, a composição gráfica, o subtítulo, o nome, o filete dourado, a descrição e os botões se movem em planos independentes. A composição gráfica cede espaço ao texto depois da abertura. No computador, o movimento do mouse volta a ativá-la. No celular, a rolagem cumpre esse papel.
 
 O módulo `src/motion/graphics` desenha as dez novas composições em Canvas 2D com os recursos do próprio site. O arquivo `sections.ts` acompanha os elementos próximos à tela e calcula a distância de cada um ao centro e às bordas. Em `_scroll.scss`, esses valores controlam a profundidade das imagens, os cartões da trajetória, os grupos de habilidades, as citações e o contato. A posição dos botões de projeto permanece estável durante o movimento das imagens.
 

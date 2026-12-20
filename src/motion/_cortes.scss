@@ -23,7 +23,6 @@
     animation: assemble 1120ms var(--glide) calc(40ms * var(--i)) backwards;
     &:nth-child(even) { --sign: -1; }
   }
-  [data-layer='portrait'] { animation: picture-lock 1550ms linear backwards; }
   h1 > span > span {
     &:last-child { --sign: -1; }
     translate: calc(var(--sign) * var(--travel) * -70%) 0;
@@ -63,10 +62,6 @@
   0%, 60% { opacity: .47; }
   92% { opacity: .22; }
   to { opacity: 0; }
-}
-@keyframes picture-lock {
-  0%, 92% { opacity: 0; }
-  to { opacity: .22; }
 }
 @keyframes assemble {
   from { translate: 0 calc(var(--sign) * 100%); }

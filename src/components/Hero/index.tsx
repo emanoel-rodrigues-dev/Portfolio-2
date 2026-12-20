@@ -22,7 +22,6 @@ function DownloadIcon() {
 export function Hero({ children }: { children?: ReactNode }) {
   return (
     <section className={styles.hero} id="hero">
-      <div data-layer="portrait" className={styles.bgImage} aria-hidden="true"></div>
       <div className={styles.bgGradient} aria-hidden="true"></div>
 
       {children}

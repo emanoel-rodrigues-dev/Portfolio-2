@@ -27,11 +27,6 @@
       color: v.$shelby-gold;
     }
 
-    [data-layer='portrait'] {
-      animation: var(--background, settle-in) 1800ms var(--arrive) backwards;
-      translate: 0 calc(var(--travel) * 24%);
-    }
-
     [data-letter] {
       opacity: 1;
       transform: none;
@@ -155,10 +150,6 @@
 @keyframes mark-in {
   from { opacity: 0; scale: .25; rotate: -45deg; }
   65% { scale: 1.12; }
-}
-
-@keyframes settle-in {
-  from { opacity: .08; transform: scale(1.14); }
 }
 
 // Changing the OS setting during a preview must not flash the hover fill.

@@ -34,11 +34,6 @@
       animation: satellite 3600ms cubic-bezier(.22,.75,.25,1) calc(var(--i) * 110ms) backwards;
     }
   }
-  [data-layer='portrait'] {
-    transform: translate(calc(var(--mx) * -2%), calc(var(--my) * -2%))
-      scale(calc(1 + (abs(var(--mx)) + abs(var(--my))) * .05 + var(--travel) * .18));
-    transition: transform 900ms var(--arrive);
-  }
   h1 {
     translate: calc(var(--mx) * 1.7%) calc(var(--my) * 6% - var(--travel) * 44%);
     transition: translate .55s var(--arrive), rotate .65s var(--arrive);
