@@ -2,7 +2,7 @@
 
 Meu portfólio de desenvolvedor full stack, no ar em **[emanoelrodrigues.dev](https://emanoelrodrigues.dev)**.
 
-[![Prévia do portfólio](public/og-image-v2.png)](https://emanoelrodrigues.dev)
+[![Prévia do portfólio](public/og-image-v3.jpg)](https://emanoelrodrigues.dev)
 
 ## O que tem no site
 
