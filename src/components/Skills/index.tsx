@@ -13,11 +13,11 @@ const skills = [
   },
   {
     category: "Linguagens & UI",
-    items: ["JavaScript", "TypeScript", "HTML5 semântico", "CSS3", "SCSS", "Programação funcional", "UI/UX"]
+    items: ["JavaScript", "TypeScript", "HTML5 semântico", "CSS3", "SCSS", "Tailwind CSS", "Programação funcional", "UI/UX"]
   },
   {
     category: "Back-end & Dados",
-    items: ["Java", "Spring Boot", "APIs RESTful", "MySQL", "Firebase"]
+    items: ["Java", "Spring Boot", "Python", "Django", "FastAPI", "APIs RESTful", "MySQL", "PostgreSQL", "Supabase", "Firebase"]
   },
   {
     category: "Qualidade & Web",

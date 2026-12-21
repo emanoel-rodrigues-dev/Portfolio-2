@@ -76,11 +76,24 @@ const projects = [
     kind: "Produto próprio",
     image: "/cases/minha-grana-dashboard.png",
     imageWebp: "/cases/minha-grana-dashboard.webp",
-    imageAlt: "Dashboard financeiro do Minha Grana com indicadores de saldo, gasto seguro, próximas saídas e alertas",
+    imageAlt: "Tela Hoje do Minha Grana com quanto dá para gastar por dia, o saldo até o fim do período e para onde vai o dinheiro, com dados fictícios",
     description: "App próprio de controle financeiro pessoal, com dashboards e gráficos para receitas, despesas e indicadores, apoiado por Supabase, rotinas automatizadas e visualização de dados.",
     role: "Desenvolvimento de dashboards, organização de receitas/despesas e visualizações para tomada de decisão.",
     outcome: "Ferramenta pessoal para acompanhar saldo, reservas, contas e ritmo de gastos.",
     tags: ["React", "TypeScript", "Supabase", "React Query", "Recharts", "SCSS"]
+  },
+  {
+    id: 7,
+    category: "Gestão de Demandas",
+    title: "PanicBoard",
+    kind: "Produto próprio",
+    image: "/cases/panicboard-radar.png",
+    imageWebp: "/cases/panicboard-radar.webp",
+    imageAlt: "Radar do PanicBoard com os projetos empilhados do mais urgente para o mais calmo e a reação em GIF de uma demanda atrasada",
+    description: "Quadro de demandas para quem toca vários projetos ao mesmo tempo, com radar do mais urgente para o mais calmo, quadro por prazo ou status, ficha com checklist e histórico, e reações em GIF quando um prazo aperta.",
+    role: "Criação do produto do zero: interface, regras de prazo, sincronização com Supabase, integração com Jira e agenda, PWA e testes.",
+    outcome: "Demonstração pública no navegador, sem cadastro, que roda só no navegador ou com o Supabase de cada pessoa.",
+    tags: ["React", "TypeScript", "Supabase", "PWA", "Vitest"]
   }
 ];
 

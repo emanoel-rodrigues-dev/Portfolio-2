@@ -13,9 +13,54 @@ const experiences: {
   viewBox?: string;
 }[] = [
   {
+    id: 9,
+    company: "QIntess",
+    period: "Set 2026 - Atual",
+    role: "Analista Desenvolvedor",
+    highlights: [
+      "Atuação CLT como desenvolvedor."
+    ],
+    icon: <path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z"></path>
+  },
+  {
+    id: 10,
+    company: "ACT Consultoria em Tecnologia",
+    period: "Ago 2026 - Set 2026",
+    role: "Analista de Suporte",
+    highlights: [
+      "Atuação CLT como Analista de Suporte."
+    ],
+    icon: <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"></path>,
+    viewBox: "0 0 24 24"
+  },
+  {
+    id: 11,
+    company: "DARM Labs (Projeto APRECIA)",
+    period: "Ago 2026",
+    role: "Líder Técnico",
+    highlights: [
+      "Liderança técnica em projeto de P&D para plataforma inteligente de precificação e recomendação de promoções no setor farmacêutico.",
+      "Apoio à arquitetura, módulos web, dashboards, alertas, relatórios, auditoria e integrações via APIs/webhooks.",
+      "Alinhamento técnico com equipe e stakeholders, documentação e acompanhamento de entregas ligadas a dados, IA e validação de recomendações."
+    ],
+    icon: <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path>,
+    viewBox: "0 0 24 24"
+  },
+  {
+    id: 12,
+    company: "IFCE (Projeto RHIA)",
+    period: "Jul 2026 - Ago 2026",
+    role: "Desenvolvedor Full Stack",
+    highlights: [
+      "Desenvolvimento da RHIA, plataforma de apoio a RH com IA para recrutamento, triagem, entrevistas automatizadas, ranking de candidatos e gestão.",
+      "Atuação em funcionalidades web, APIs, integrações, LGPD, rastreabilidade, auditoria, documentação técnica e organização de fluxos."
+    ],
+    icon: <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3.005 3.005 0 013.25-2.906z"></path>
+  },
+  {
     id: 1,
     company: "DARM / Furukawa / Lightera (Plataforma OSP)",
-    period: "Dez 2024 - Jul 2026",
+    period: "Dez 2024 - Jun 2026",
     role: "Desenvolvedor Full Stack",
     highlights: [
       "Atuação full stack na Plataforma OSP, módulo da Furukawa / Lightera voltado ao gerenciamento de redes GPON e redes ópticas.",
@@ -28,7 +73,7 @@ const experiences: {
   {
     id: 2,
     company: "Projetos Sob Demanda",
-    period: "2024 - Atual",
+    period: "Mar 2026 - Jul 2026",
     role: "Desenvolvedor Full Stack",
     highlights: [
       "Desenvolvimento de sistemas web sob demanda para gestão clínica, licitações, controle comercial, estoque, PDV e relatórios.",
@@ -45,7 +90,7 @@ const experiences: {
   {
     id: 3,
     company: "DARM Labs",
-    period: "Nov 2025 - Jul 2026",
+    period: "Nov 2025 - Jun 2026",
     role: "Líder Técnico de Front-End",
     highlights: [
       "Liderança técnica no front-end, apoiando definição de arquitetura, componentização, Design System e padrões de qualidade.",
