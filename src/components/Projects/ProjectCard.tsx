@@ -17,6 +17,8 @@ interface ProjectCardProps {
     role: string;
     outcome: string;
     tags: string[];
+    demoUrl?: string;
+    codeUrl?: string;
   };
 }
 
@@ -134,6 +136,34 @@ export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
             <li key={tag} className={styles.tag}>{tag}</li>
           ))}
         </ul>
+        {(project.demoUrl || project.codeUrl) && (
+          <div className={styles.links}>
+            {project.demoUrl && (
+              <a
+                className={styles.demoLink}
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ver demonstração do ${project.title} (abre em nova aba)`}
+              >
+                Ver demonstração
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            )}
+            {project.codeUrl && (
+              <a
+                className={styles.codeLink}
+                href={project.codeUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Código do ${project.title} no GitHub (abre em nova aba)`}
+              >
+                Código
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

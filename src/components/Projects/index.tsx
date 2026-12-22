@@ -80,7 +80,8 @@ const projects = [
     description: "App próprio de controle financeiro pessoal, com dashboards e gráficos para receitas, despesas e indicadores, apoiado por Supabase, rotinas automatizadas e visualização de dados.",
     role: "Desenvolvimento de dashboards, organização de receitas/despesas e visualizações para tomada de decisão.",
     outcome: "Ferramenta pessoal para acompanhar saldo, reservas, contas e ritmo de gastos.",
-    tags: ["React", "TypeScript", "Supabase", "React Query", "Recharts", "SCSS"]
+    tags: ["React", "TypeScript", "Supabase", "React Query", "Recharts", "SCSS"],
+    demoUrl: "https://minha-grana-demo.vercel.app"
   },
   {
     id: 7,
@@ -93,7 +94,9 @@ const projects = [
     description: "Quadro de demandas para quem toca vários projetos ao mesmo tempo, com radar do mais urgente para o mais calmo, quadro por prazo ou status, ficha com checklist e histórico, e reações em GIF quando um prazo aperta.",
     role: "Criação do produto do zero: interface, regras de prazo, sincronização com Supabase, integração com Jira e agenda, PWA e testes.",
     outcome: "Demonstração pública no navegador, sem cadastro, que roda só no navegador ou com o Supabase de cada pessoa.",
-    tags: ["React", "TypeScript", "Supabase", "PWA", "Vitest"]
+    tags: ["React", "TypeScript", "Supabase", "PWA", "Vitest"],
+    demoUrl: "https://emanoel-rodrigues-dev.github.io/panicboard/",
+    codeUrl: "https://github.com/emanoel-rodrigues-dev/panicboard"
   }
 ];
 
