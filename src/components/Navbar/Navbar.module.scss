@@ -137,8 +137,10 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  justify-content: safe center;
   gap: 0.25rem;
   padding: 2rem 2.5rem;
+  overflow-y: auto;
   transform: translateX(100%);
   visibility: hidden;
   transition:
@@ -208,6 +210,7 @@
     width: auto;
     height: auto;
     padding: 0;
+    overflow: visible;
     gap: 2rem;
     background-color: transparent;
     border-left: 0;

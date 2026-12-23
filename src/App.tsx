@@ -5,6 +5,7 @@ import { About } from './components/About';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
+import { Workshops } from './components/Workshops';
 import { Recommendations } from './components/Recommendations';
 import { Availability } from './components/Availability';
 import { Footer } from './components/Footer';
@@ -22,6 +23,7 @@ function App({ heroEffects }: { heroEffects?: ReactNode }) {
         <Experience />
         <Projects />
         <Skills />
+        <Workshops />
         <Recommendations />
         <Availability />
       </main>
