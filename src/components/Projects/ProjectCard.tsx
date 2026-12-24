@@ -36,6 +36,7 @@ function ExpandIcon() {
 export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
   const { trigger, dialog, open, close, onClose, mounted } = useProjectPreview();
   const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
   const previewTitleId = useId();
   const imageAlt = project.imageAlt ?? `Tela do projeto ${project.title}`;
 
@@ -74,7 +75,11 @@ export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
             ref={dialog}
             className={styles.previewDialog}
             aria-labelledby={previewTitleId}
-            onClose={onClose}
+            data-zoom={isZoomed || undefined}
+            onClose={() => {
+              setIsZoomed(false);
+              onClose();
+            }}
             onCancel={event => {
               event.preventDefault();
               close();
@@ -101,11 +106,19 @@ export function ProjectCard({ project, revealIndex = 0 }: ProjectCardProps) {
                 </button>
               </div>
               {mounted && (
-                <picture>
+                <picture onClick={() => setIsZoomed(zoomed => !zoomed)}>
                   {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
                   <img src={project.image} alt={imageAlt} width={1600} height={900} decoding="async" />
                 </picture>
               )}
+              <button
+                type="button"
+                className={styles.previewZoom}
+                aria-pressed={isZoomed}
+                onClick={() => setIsZoomed(zoomed => !zoomed)}
+              >
+                {isZoomed ? 'Ver inteira' : 'Aproximar'}
+              </button>
             </div>
           </dialog>
         </>

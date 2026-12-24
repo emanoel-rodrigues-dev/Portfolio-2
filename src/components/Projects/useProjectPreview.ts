@@ -33,36 +33,6 @@ export function useProjectPreview() {
   const transition = useRef<Animation | undefined>(undefined);
   const [state, setState] = useState<'idle' | 'open' | 'closed'>('idle');
 
-  useLayoutEffect(() => {
-    const modal = dialog.current;
-    const source = trigger.current;
-    if (!modal || !source || state !== 'open') return;
-
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const animated = !!modal.closest('[data-motion]') && !reduced.matches && !!modal.animate;
-    const overflow = document.body.style.overflow;
-    if (animated) modal.dataset.expand = '';
-    document.body.style.overflow = 'hidden';
-    modal.showModal();
-    const picture = modal.querySelector('picture');
-    if (picture) picture.scrollTop = 0;
-    if (animated) transition.current = imageTransition(modal, source, false);
-
-    function finish() {
-      transition.current?.finish();
-    }
-    reduced.addEventListener('change', finish);
-    return () => {
-      reduced.removeEventListener('change', finish);
-      transition.current?.cancel();
-      transition.current = undefined;
-      delete modal.dataset.closing;
-      delete modal.dataset.expand;
-      document.body.style.overflow = overflow;
-      if (modal.open) modal.close();
-    };
-  }, [state]);
-
   function close() {
     const modal = dialog.current;
     const source = trigger.current;
@@ -84,6 +54,46 @@ export function useProjectPreview() {
     if (exit) exit.onfinish = () => modal.close();
     else modal.close();
   }
+
+  useLayoutEffect(() => {
+    const modal = dialog.current;
+    const source = trigger.current;
+    if (!modal || !source || state !== 'open') return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const animated = !!modal.closest('[data-motion]') && !reduced.matches && !!modal.animate;
+    const overflow = document.body.style.overflow;
+    if (animated) modal.dataset.expand = '';
+    document.body.style.overflow = 'hidden';
+    modal.showModal();
+    const picture = modal.querySelector('picture');
+    if (picture) picture.scrollTop = 0;
+    if (animated) transition.current = imageTransition(modal, source, false);
+
+    function finish() {
+      transition.current?.finish();
+    }
+    reduced.addEventListener('change', finish);
+    const url = location.href;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    history.pushState({ ...history.state, preview: true }, '');
+    window.addEventListener('popstate', close);
+    const restore = () => history.replaceState(history.state, '', url);
+    return () => {
+      window.removeEventListener('popstate', close);
+      if (history.state?.preview) {
+        window.addEventListener('popstate', restore, { once: true });
+        history.back();
+      } else restore();
+      reduced.removeEventListener('change', finish);
+      transition.current?.cancel();
+      transition.current = undefined;
+      delete modal.dataset.closing;
+      delete modal.dataset.expand;
+      document.body.style.overflow = overflow;
+      if (modal.open) modal.close();
+    };
+  }, [state]);
 
   return {
     trigger, dialog, mounted: state !== 'idle',

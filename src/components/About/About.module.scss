@@ -7,7 +7,7 @@
 
 .grid {
   display: grid;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
 
   @include mixins.respond-to(variables.$md) {
@@ -17,15 +17,27 @@
 }
 
 .textContent {
-  order: 2;
-  @include mixins.respond-to(variables.$md) { order: 1; }
+  display: contents;
+
+  > * { order: 2; }
+  > header { order: 0; }
+
+  @include mixins.respond-to(variables.$md) {
+    display: block;
+    order: 1;
+  }
 }
 
 .imageContent {
   order: 1;
   display: flex;
   justify-content: center;
-  @include mixins.respond-to(variables.$md) { order: 2; }
+  margin-bottom: 3rem;
+
+  @include mixins.respond-to(variables.$md) {
+    order: 2;
+    margin-bottom: 0;
+  }
 }
 
 .description {
@@ -56,7 +68,7 @@
 .rolesGrid {
   margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: 1rem;
   max-width: 32rem;
 }

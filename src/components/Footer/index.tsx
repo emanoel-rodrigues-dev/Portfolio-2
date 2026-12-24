@@ -37,7 +37,7 @@ export function Footer() {
         </div>
 
         <div className={styles.copyright}>
-          © {new Date().getFullYear()} Emanoel Rodrigues. Crafted with focus and precision.
+          © {new Date().getFullYear()} Emanoel Rodrigues. Feito com foco e precisão.
         </div>
       </div>
     </footer>

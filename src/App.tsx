@@ -10,9 +10,11 @@ import { Recommendations } from './components/Recommendations';
 import { Availability } from './components/Availability';
 import { Footer } from './components/Footer';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
+import { useFinishAnchorScroll } from './hooks/useFinishAnchorScroll';
 
 function App({ heroEffects }: { heroEffects?: ReactNode }) {
   useRevealOnScroll();
+  useFinishAnchorScroll();
 
   return (
     <>

@@ -382,7 +382,7 @@
 
 .previewInner {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   max-height: calc(100dvh - 2rem);
 
   picture {
@@ -395,6 +395,28 @@
   img {
     width: 100%;
     height: auto;
+  }
+}
+
+.previewZoom {
+  display: none;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .previewZoom {
+    display: block;
+    min-height: 2.75rem;
+    border-top: 1px solid variables.$line-subtle;
+    color: variables.$shelby-gold;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .previewDialog[data-zoom] .previewInner img {
+    width: 280%;
+    max-width: none;
   }
 }
 

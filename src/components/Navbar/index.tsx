@@ -20,16 +20,25 @@ export function Navbar() {
 
   const closeMenu = () => setIsOpen(false);
 
-  // Bloqueia o scroll e fecha com Esc quando o menu estiver aberto
+  // Bloqueia o scroll quando o menu estiver aberto; fecha com Esc ou quando a tela
+  // passa para a largura de desktop, onde não há botão para fechá-lo
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
     if (!isOpen) return;
 
+    const desktop = window.matchMedia('(min-width: 768px)');
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsOpen(false);
     };
+    const onWiden = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onWiden);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onWiden);
+    };
   }, [isOpen]);
 
   // Fundo sólido só depois de sair do topo

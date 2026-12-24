@@ -8,6 +8,7 @@ document.documentElement.classList.add('js')
 
 const root = createRoot(document.getElementById('root')!)
 const params = new URLSearchParams(window.location.search)
+if (!import.meta.env.DEV) params.delete('comparar')
 
 if (params.has('original')) {
   root.render(<StrictMode><App /></StrictMode>)

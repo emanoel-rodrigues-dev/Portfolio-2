@@ -58,19 +58,6 @@ const experiences: {
     icon: <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3.005 3.005 0 013.25-2.906z"></path>
   },
   {
-    id: 1,
-    company: "DARM / Furukawa / Lightera (Plataforma OSP)",
-    period: "Dez 2024 - Jun 2026",
-    role: "Desenvolvedor Full Stack",
-    highlights: [
-      "Atuação full stack na Plataforma OSP, módulo da Furukawa / Lightera voltado ao gerenciamento de redes GPON e redes ópticas.",
-      "Desenvolvimento com React.js, Redux, Angular e Java/Spring Boot, integrando interfaces, APIs RESTful/WebSocket e regras de negócio.",
-      "Integração com MySQL, Docker, Git/GitHub e versionamento, contribuindo para fluxos mais organizados e manutenção mais segura.",
-      "Code review, testes com Jest/Jasmine e ajustes de performance para apoiar entregas mais consistentes em ambiente corporativo."
-    ],
-    icon: <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
-  },
-  {
     id: 2,
     company: "Projetos Sob Demanda",
     period: "Mar 2026 - Jul 2026",
@@ -99,6 +86,31 @@ const experiences: {
     ],
     icon: <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path>,
     viewBox: "0 0 24 24"
+  },
+  {
+    id: 1,
+    company: "DARM / Furukawa / Lightera (Plataforma OSP)",
+    period: "Dez 2024 - Jun 2026",
+    role: "Desenvolvedor Full Stack",
+    highlights: [
+      "Atuação full stack na Plataforma OSP, módulo da Furukawa / Lightera voltado ao gerenciamento de redes GPON e redes ópticas.",
+      "Desenvolvimento com React.js, Redux, Angular e Java/Spring Boot, integrando interfaces, APIs RESTful/WebSocket e regras de negócio.",
+      "Integração com MySQL, Docker, Git/GitHub e versionamento, contribuindo para fluxos mais organizados e manutenção mais segura.",
+      "Code review, testes com Jest/Jasmine e ajustes de performance para apoiar entregas mais consistentes em ambiente corporativo."
+    ],
+    icon: <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+  },
+  {
+    id: 7,
+    company: "BookTrade (Autônomo)",
+    period: "Fev 2024 - Mai 2026",
+    role: "Co-criador | PO & Full Stack Developer",
+    highlights: [
+      "Co-criação da plataforma BookTrade, atuando na definição de funcionalidades, organização das entregas e desenvolvimento full stack.",
+      "Solução para venda e troca de livros entre estudantes, com foco em experiência fluida e contexto acadêmico.",
+      "Desenvolvimento de interfaces, integrações e regras de negócio para conectar estudantes em um ambiente digital colaborativo."
+    ],
+    icon: <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
   },
   {
     id: 4,
@@ -140,18 +152,6 @@ const experiences: {
       "Apoio a fluxos de correlação de eventos, notificações automáticas, testes com Jasmine/Karma e integração com MySQL."
     ],
     icon: <path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z"></path>
-  },
-  {
-    id: 7,
-    company: "BookTrade (Autônomo)",
-    period: "Fev 2024 - Mai 2026",
-    role: "Co-criador | PO & Full Stack Developer",
-    highlights: [
-      "Co-criação da plataforma BookTrade, atuando na definição de funcionalidades, organização das entregas e desenvolvimento full stack.",
-      "Solução para venda e troca de livros entre estudantes, com foco em experiência fluida e contexto acadêmico.",
-      "Desenvolvimento de interfaces, integrações e regras de negócio para conectar estudantes em um ambiente digital colaborativo."
-    ],
-    icon: <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
   },
   {
     id: 8,

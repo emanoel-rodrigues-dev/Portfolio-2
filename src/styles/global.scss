@@ -109,5 +109,27 @@ button {
   }
 }
 
+@media print {
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  nav {
+    display: none;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 // Optional scroll plane, transparent to layout outside the motion previews.
 [data-layer='surface'] { display: contents; }

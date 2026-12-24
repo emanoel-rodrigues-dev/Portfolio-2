@@ -80,7 +80,7 @@ export function Skills() {
           ))}
         </ul>
         <div className={styles.stamp} aria-hidden="true">
-          <span>Quality<br/>Guaranteed<br/>Since 2024</span>
+          <span>Qualidade<br/>Garantida<br/>Desde 2024</span>
         </div>
       </aside>
     </section>

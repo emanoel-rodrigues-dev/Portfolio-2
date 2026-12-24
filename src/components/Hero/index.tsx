@@ -6,7 +6,7 @@ const resume = {
   href: '/curriculo-resumido.pdf',
   download: 'Emanoel_Rodrigues.pdf',
   label: 'Baixar currículo',
-  detail: 'Versão principal',
+  detail: 'PDF',
 };
 
 function DownloadIcon() {
@@ -46,7 +46,6 @@ export function Hero({ children }: { children?: ReactNode }) {
             className={styles.resumeBtn}
             href={resume.href}
             download={resume.download}
-            aria-label="Baixar currículo"
           >
             <DownloadIcon />
             <span className={styles.resumeText}>
