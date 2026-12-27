@@ -49,7 +49,7 @@ const experiences: {
   {
     id: 12,
     company: "IFCE (Projeto RHIA)",
-    period: "Jul 2026 - Ago 2026",
+    period: "Jul 2026 - Atual",
     role: "Desenvolvedor Full Stack",
     highlights: [
       "Desenvolvimento da RHIA, plataforma de apoio a RH com IA para recrutamento, triagem, entrevistas automatizadas, ranking de candidatos e gestão.",
