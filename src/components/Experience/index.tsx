@@ -14,7 +14,7 @@ const experiences: {
 }[] = [
   {
     id: 9,
-    company: "QIntess",
+    company: "Qintess",
     period: "Set 2026 - Atual",
     role: "Analista Desenvolvedor",
     highlights: [
