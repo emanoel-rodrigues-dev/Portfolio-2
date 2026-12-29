@@ -97,6 +97,20 @@ const projects = [
     tags: ["React", "TypeScript", "Supabase", "PWA", "Vitest"],
     demoUrl: "https://emanoel-rodrigues-dev.github.io/panicboard/",
     codeUrl: "https://github.com/emanoel-rodrigues-dev/panicboard"
+  },
+  {
+    id: 8,
+    category: "Busca de Vagas",
+    title: "Radar de vagas",
+    kind: "Produto próprio",
+    image: "/cases/radar-de-vagas-painel.png",
+    imageWebp: "/cases/radar-de-vagas-painel.webp",
+    imageAlt: "Painel do Radar de vagas com a lista de vagas e suas notas à esquerda e, à direita, a conta da nota da vaga aberta, com dados fictícios",
+    description: "Ferramenta para quem procura vaga de tecnologia: junta anúncios de mais de um site, reconhece a mesma vaga escrita de jeitos diferentes, dá uma nota de 0 a 100 mostrando de onde veio cada ponto e monta o currículo em PDF na ordem que a vaga pede.",
+    role: "Criação do produto do zero: leitura dos anúncios, regras da nota e das repetidas, geração do PDF, painel e testes.",
+    outcome: "Demonstração pública no navegador, sem cadastro, com vagas, empresas e pessoa inventadas.",
+    tags: ["Python", "SQLite", "JavaScript", "Pytest", "GitHub Actions"],
+    demoUrl: "https://radar-de-vagas-demo.vercel.app"
   }
 ];
 
